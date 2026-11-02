@@ -216,3 +216,31 @@
 
 - problems_found: `0`
 - report: `wiki/lint-report.md`
+
+## [2026-09-07 16:21:38 +0800] schema | GPT-6 Astra skill and README revision
+
+- references: Eric Provencher's [Rethinking skills and prompts for GPT-6 Astra](https://x.com/pvncher/status/2095991462416490862) and [OpenAI's model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra); source access recorded in `raw/references/2026-09-07-gpt6-guidance.json`
+- entrypoint: reduced `SKILL.md` from 757 to 104 lines; shortened discovery description and routed long-form teaching, recorded interview calibration, and model setup to focused references
+- behavior: user language, length, format, and depth govern the answer; removed obligatory greetings, phase counts, catchphrase quotas, and prerequisite-based refusal; preserved connected teaching, intuition, concrete examples, source attribution, and the identity boundary
+- evidence: graph navigation locates candidate passages; EXTRACTED mentions and INFERRED co-occurrence are not proof of a conceptual relationship; current primary sources, transcript evidence, and cross-source synthesis remain distinct
+- docs: updated Chinese and English READMEs to GPT-6 Astra (`gpt-6-astra`), clarified local installation and actual corpus coverage, updated interview-maintenance destinations, and removed unsupported claims of universal superiority over vector RAG
+- model attribution: current usage guidance replaces the older model branding. Earlier generation history is not reattributed to GPT-6; the June 2026 log entries remain verbatim. The persona's historical popular-video example is described without changing it into a claim about a GPT-6 video.
+- compiler fix: synchronized the query-playbook generator and generated page so `compile` and `build-brief` preserve graph-to-transcript navigation and explain the helper's archival side effects
+- local validation: skill frontmatter validator passed; 85 relative file/image links and anchors resolved; graph query and transcript search returned evidence; compilation, mirrored brief creation, query-index linking, and lint passed in a temporary copy with zero structural issues
+- boundaries: no existing raw sources or persisted graph changed; no fresh interview, paid API run, model-quality comparison, or remote publication performed
+
+## [2026-09-07 16:47:33 +0800] 文件 | 改以繁體中文為主
+
+- 依使用者要求，將 `SKILL.md`、`AGENTS.md`、主要教學參考、來源說明、GPT-6 使用說明、範例導讀與查詢指南改為繁體中文。
+- 明定文件與預設回答以繁體中文為主；使用者明確指定其他語言時依其要求，不因英文來源或術語自行切換整篇回答。
+- 保留穩定檔名、skill 名稱、模型 ID、程式碼、技術詞與論文原題；英文 README 維持英文，補充主要文件的語言說明。
+- 同步翻譯查詢指南的生成範本，更新標題引用，避免編譯後恢復英文版本。
+- 驗證：skill 格式檢查通過；85 個相對連結與頁內錨點有效；暫存副本中的編譯、問答摘要產生與 wiki 健康檢查通過，未發現結構問題。
+- 既有原始來源、圖譜與歷史維護記錄保持原樣；未推送 GitHub。
+
+## [2026-11-02 13:11:07 +0800] 來源 | 整合演講〈Tips for Academic Talks〉的講解原則
+
+- 來源：使用者提供的投影片 `presentation (v10).pptx`（46 頁）與錄影 `Unknown.mp4`（30 分 31 秒，英文；講者自述場合為 New In ML workshop）。投影片以 Python 標準函式庫解析存入 `raw/references/2026-11-02-tips-for-academic-talks-slides.md`；音訊以 ffmpeg 抽出、faster-whisper `large-v3-turbo` 轉錄存入 `raw/references/2026-11-02-tips-for-academic-talks-transcript.md`；存取記錄 `raw/references/2026-11-02-tips-for-academic-talks.json`。原始影片與投影片檔未收入倉庫。
+- 新增 `references/presentation-principles.md`：根本原則「站在聽眾的角度」、知道聽眾背景與雅俗共賞結構、少即是多（刪內容而非講快）、引導注意力（每點兩行、分步揭示、表格圈重點、圖先軸後結論），以及這場演講示範的講法與對文字回答的轉譯。
+- 更新：`SKILL.md`（教學核心加入根本原則、混合讀者列、圖表解讀與檢視方式、載入表）、`AGENTS.md`（`raw/references/` 的角色）、`references/teaching-patterns.md`（雅俗共賞結構、三項技巧、檢視成果）、`references/spirit.md`（核心兩條與第 11 節）、`references/persona.md`（演講語域、親述準備方式、回饋來源）、`references/interview-calibration.md`（與演講對照）、`references/sources.md`，以及兩份 README（第四步、參考表、來源與結構樹）。
+- 驗證：SKILL.md frontmatter 解析正常；116 個相對連結與頁內錨點全部有效（含新檔）。未重建圖譜、未同步 YouTube 逐字稿、未執行 compile 或 lint、未推送；投影片文字與轉錄為自動抽取與 ASR 結果，引文已對照投影片但未逐字校對。

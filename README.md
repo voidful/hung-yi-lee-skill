@@ -14,16 +14,22 @@
 
 <br>
 
-**蒸餾李宏毅老師。不是語錄合集，是老師的知識與思維框架。**
+**用逐字稿、知識圖譜與訪談校準，建立有脈絡的 AI 教學。**
+
+目前以 **GPT-6 Astra**（`gpt-6-astra`）作為使用與維護說明的目標模型。
+
+主要文件與預設回答使用**繁體中文**；保留必要的英文技術詞、模型 ID 與程式碼，並可依使用者明確要求改用其他語言。
 
 <br>
 
-基於 478 支 YouTube 影片、27 份完整逐字稿、8 個主題頁面、<br>
-4 份精選研究參考資料深度調研，<br>
-建構 916 節點知識圖譜、10 個概念社群、完整的教學語感 DNA。<br>
-**並且——經過跟老師本人的真實訪談校準。**
+收錄 478 支 YouTube 影片 metadata、27 份快取逐字稿、8 個主題頁面，<br>
+以課程語料與初始 4 份精選參考資料，<br>
+建立 916 節點知識圖譜、10 個概念社群與教學語感參考。<br>
+**並保留與老師本人訪談後記錄的風格校準。**
 
-[看效果](#效果示例) · [這個 skill 是怎麼長出來的](#這個-skill-是怎麼長出來的) · [安裝](#安裝) · [知識圖譜](#知識圖譜) · [蒸餾了什麼](#蒸餾了什麼)
+<sub>語料 metadata 快照：2026-04-08；圖譜快照：2026-04-09。478 支影片中有 27 份逐字稿，其餘主要提供 metadata 導航。</sub>
+
+[看效果](#效果示例) · [這個 skill 是怎麼長出來的](#這個-skill-是怎麼長出來的) · [安裝](#安裝) · [GPT-6 設定](#gpt-6-astra-設定) · [知識圖譜](#知識圖譜) · [蒸餾了什麼](#蒸餾了什麼)
 
 </div>
 
@@ -35,7 +41,7 @@
 > 所以這個 repo 的故事，我們也照這個規則來講一遍。
 
 ```
-李宏毅    ❯ 好，那我們先想一個問題。
+教學示例  ❯ 好，那我們先想一個問題。
 
             假設你今天想做一個「像某個老師上課」的 AI，
             你第一個會想到的做法是什麼？
@@ -54,16 +60,16 @@
             那怎麼辦呢？
 ```
 
-故事分成三步，每一步都是在補上一版的極限：
+故事目前有四步，每一步都是在補上一版的極限：
 
-**第一步 — 用 Fable 5 把語感挖深。**
-我們用 **Fable 5**（`claude-fable-5`）對 27 份逐字稿做頻率探勘，挖出原本 skill 沒收錄的招牌語癖：`比如說` 出現 609 次（是「舉例來說」的 14 倍）、`假設` 518 次、`而已` 160 次、`就結束了` 36 次……還有那句招牌的「硬 train 一發」。這些不是憑印象加的，是數出來的。
+**第一步 — 從逐字稿把語感挖深。**
+對 27 份逐字稿做頻率探勘，挖出原本 skill 沒收錄的招牌語癖：`比如說` 出現 609 次（是「舉例來說」的 14 倍）、`假設` 518 次、`而已` 160 次、`就結束了` 36 次……還有那句招牌的「硬 train 一發」。這些不是憑印象加的，是數出來的。
 
-**第二步 — 用 Fable 5 產生訪談稿。**
-逐字稿挖再深，也補不了「負空間」。所以我們用 **Fable 5** 跑了一個多 agent workflow，從 SKILL.md、逐字稿、golden/negative 範例裡挖出真正的「風格岔路」，自動生成一份訪談腳本 —— 包含引句反應題、反向生成題，還有 10 道扎根在真實語料上的 A/B 對比題。腳本在 [`references/interview-protocol.md`](references/interview-protocol.md)。
+**第二步 — 把語料整理成訪談稿。**
+逐字稿挖再深，也補不了「負空間」。先前的多 agent workflow，從 SKILL.md、逐字稿、golden/negative 範例裡挖出真正的「風格岔路」，自動生成一份訪談腳本 —— 包含引句反應題、反向生成題，還有 10 道扎根在真實語料上的 A/B 對比題。腳本在 [`references/interview-protocol.md`](references/interview-protocol.md)。
 
-**第三步 — 真的去問老師，然後讓本人的回答凌駕一切。**
-拿著稿子，我們真的訪談了老師本人。他的回答變成 skill 裡權威最高的一層（`SKILL.md` 的 First-Person Calibration 區塊），**逐字稿推測出來的東西，只要跟本人說的衝突，一律以本人為準。**
+**第三步 — 真的去問老師，校準風格推測。**
+拿著稿子，我們真的訪談了老師本人。回答保存在[訪談校準](references/interview-calibration.md)。**風格上的衝突，以訪談記錄優先於逐字稿推測。** 使用者要求的格式、語言與深度仍然優先，技術結論則由證據支持。
 
 訪談校準後，skill 才知道這些原本不知道的事：
 
@@ -74,16 +80,23 @@
 | 數字換算成「一個上班日」就夠具體 | 不夠，要讓人感受到那個代價有多貴、多稀缺 |
 | 給 AI 三條規則？我們自己猜了一套 | 本人親述：① 內容要有**脈絡**不要流水帳 ② 一定要有**梗/punchline** ③ 教方法要引導學生想「**這方法是怎麼被想出來的**」 |
 
+**第四步 — 聽老師自己講「怎麼講」。**
+2026 年 11 月加入他在 New In ML workshop 的英文演講〈Tips for Academic Talks〉的投影片與錄影轉錄。他用自己的失敗經歷解釋為什麼教不熟的電路學成功、教熟悉的機器學習失敗，再把所有技巧收束到一個原則：**站在聽眾的角度**。用他的話說：掌握這個原則，後面的技巧就不重要；沒掌握，照做也會失敗。整理在[演講與講解原則](references/presentation-principles.md)，SKILL.md 的教學核心、圖表解讀與檢視方式都據此更新。
+
 > 一句話總結：這個 skill 不是「逆向工程一個老師」，
 > 是「逆向工程之後，再回去跟本人對答案」。
 > 而你現在看的這個 README，就是照著老師第三條規則寫的。
 
 ---
 
+## 效果示例
+
+以下是教學風格示例，不是老師本人的發言，也不是 GPT-6 與其他模型的比較實驗。
+
 ### 問：什麼是 Attention？
 
 ```
-李宏毅    ❯ 好，我們今天來講 attention。
+教學示例  ❯ 好，我們今天來講 attention。
 
             你可能會想說，attention 不就是「注意力」嗎？
             對，但在 deep learning 裡面，它的意思更精確。
@@ -98,18 +111,18 @@
             機制很簡單。每個位置算出 query、key、value。
             Query 跟 Key 做 dot product，得到一個分數。
             分數高的，就代表「我應該多注意你」。
-            然後用這些分數加權 Value，就是 output。
+            把分數經過 softmax 正規化，再加權 Value，就是 output。
 
             一句話：attention 就是「讓模型自己學會該看哪裡」。
             
             → 逐字稿來源：【生成式人工智慧與機器學習導論2025】第3講
-            → 圖譜路徑：self-attention → 語言模型 → Transformer → RoPE
+            → 圖譜用途：定位候選課程，再回逐字稿查證
 ```
 
 ### 問：為什麼 DeepSeek-R1 會「思考」？
 
 ```
-李宏毅    ❯ 欸，這個問題很好。我們先講一個直覺。
+教學示例  ❯ 欸，這個問題很好。我們先講一個直覺。
 
             你有沒有遇過一種考試題，你看到題目，
             腦袋裡先冒出一個答案，但你知道那個答案可能是錯的？
@@ -134,7 +147,7 @@
 ### 問：這跟 ChatGPT 套個面具有什麼不同？
 
 ```
-李宏毅    ❯ 很不一樣。讓我跟你講。
+教學示例  ❯ 很不一樣。讓我跟你講。
 
             一般的 persona prompt，就是告訴 LLM：
             「你現在是某某人，請用他的風格回答。」
@@ -142,12 +155,12 @@
 
             這個 skill 不一樣的地方：
             
-            1. 它有真正的逐字稿。每個回答都可以追溯到
-               老師哪一堂課、哪一分鐘講過類似的東西。
+            1. 它有快取逐字稿。有對應證據時，可以引用
+               哪一堂課、哪個時間點的段落。找不到時要直說。
             
-            2. 它有知識圖譜。916 個概念節點、3664 條邊。
-               不是靠 LLM 自己猜概念之間的關係，
-               是從課程語料裡真的提取出來的。
+            2. 它有知識圖譜。916 個節點、3664 條邊，
+               包括概念、影片、主題與系列。部分邊是共現推論，
+               所以找到路徑以後，還是要回逐字稿查證。
             
             3. 它有教學結構。不只是「用某種語氣說話」，
                而是「先講直覺 → 再講 black box → 再打開盒子
@@ -157,19 +170,23 @@
             這個 skill 是把一個老師的思考方式裝進系統裡。
 ```
 
-> 完整對話記錄在 [`references/examples/`](references/examples/) 目錄。
+> 更多生成式風格示例在 [`references/examples/`](references/examples/) 目錄。
 
 ---
 
 ## 安裝
 
+需要 Python 3.11+ 才能執行本地工具；直接閱讀 Markdown 不需安裝套件。
+
 ```bash
 git clone https://github.com/voidful/hung-yi-lee-skill.git
 cd hung-yi-lee-skill
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 ```
 
-放到你的 AI coding assistant 可以讀取的目錄，讓它讀 `SKILL.md` 就能啟動。
+讓具備檔案讀取與搜尋能力的 AI 助手讀取這個目錄的 [SKILL.md](SKILL.md)。其他專案呼叫時請提供 checkout 的完整路徑，保留 `wiki/`、`raw/`、`references/` 與 `scripts/`，不要只複製入口檔。
 
 ```
 > 用李宏毅老師的風格幫我解釋 transformer
@@ -179,9 +196,25 @@ pip install -r requirements.txt
 
 ---
 
+## GPT-6 Astra 設定
+
+在宿主工具的模型選項選擇 **GPT-6 Astra**，API 模型 ID 為 **`gpt-6-astra`**。Skill 本身是 Markdown 指引；本地 CLI 不會呼叫模型 API，也不會自動切換模型。
+
+```text
+讀取 /你的路徑/hung-yi-lee-skill/SKILL.md。
+用繁體中文向懂 attention 的人解釋 KV cache，限三段。
+先查課程證據；引用讀過的逐字稿段落，標明延伸推論。
+```
+
+這次更新參考 [Eric Provencher 的文章](https://x.com/pvncher/status/2095991462416490862)與 [OpenAI 官方指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra)，把入口縮短、詳細資料改為按需載入，讓回答長度服從問題。完整設定與 API 注意事項見 [GPT-6 使用說明](references/gpt6.md)。
+
+更新後仍保留有脈絡、直覺先行與具體例子。短問答不必演完整堂課；教學需求以外的維護工作也不必套教學語氣。先前產物的歷史記錄見 [wiki/log.md](wiki/log.md)，本次未重新執行過去的訪談生成或進行模型效果比較。
+
+---
+
 ## 知識圖譜
 
-不只是逐字稿搜尋。這個 skill 內建了從課程語料提取的知識圖譜。
+圖譜用於尋找候選概念與課程，再回到逐字稿查證。以下為 2026-04-09 快照；完整統計見 [GRAPH_REPORT.md](wiki/graph/GRAPH_REPORT.md)。
 
 ### Graph Stats
 
@@ -192,6 +225,9 @@ pip install -r requirements.txt
 | 社群 | 10 |
 | EXTRACTED 邊 | 1,621 |
 | INFERRED 邊 | 2,043 |
+| AMBIGUOUS 邊 | 0 |
+
+`EXTRACTED` 包含提及與歸屬關係；`INFERRED` 包含共現推論。兩個節點相連，不代表已有因果證據或老師直接講過這個結論。
 
 ### God Nodes — 整個課程的交叉路口
 
@@ -204,7 +240,7 @@ pip install -r requirements.txt
 | 解剖 | concept | 100 |
 | Transformer | concept | 83 |
 
-### 10 個概念社群
+### 10 個概念社群中的代表社群
 
 | 社群 | 節點數 | 核心概念 |
 |------|--------|----------|
@@ -230,7 +266,7 @@ open wiki/graph/graph.html
 
 ### 教學架構 DNA
 
-每個回答都遵循從逐字稿歸納的教學結構：
+依問題選用從逐字稿歸納的教學結構；短答可以省略不必要的部分。完整教學流程與八種技巧見[教學模式](references/teaching-patterns.md)：
 
 1. **直覺先行** — 用一句話講核心概念
 2. **Black Box** — 先講 input / output / objective
@@ -265,6 +301,7 @@ open wiki/graph/graph.html
 
 - 478 支 YouTube 影片 metadata
 - 27 份完整逐字稿（持續擴充中）
+- 1 場英文演講〈Tips for Academic Talks〉的投影片文字與錄影轉錄（`raw/references/`）
 - 8 個主題頁面（ML, LLM, Speech, Diffusion, Agents...）
 - 203 個系列頁面
 
@@ -276,6 +313,10 @@ open wiki/graph/graph.html
 | `references/spirit.md` | 深層教學哲學與價值觀 |
 | `references/work.md` | 技術範圍與研究領域 |
 | `references/sources.md` | 資料來源清單 |
+| `references/interview-calibration.md` | 本人訪談記錄與風格校準 |
+| `references/teaching-patterns.md` | 按需使用的教學流程、推導與報告分析 |
+| `references/gpt6.md` | GPT-6 Astra 使用方式與遷移邊界 |
+| `references/presentation-principles.md` | 演講〈Tips for Academic Talks〉親述的講解原則與文字回答轉譯 |
 
 ---
 
@@ -283,7 +324,7 @@ open wiki/graph/graph.html
 
 ```
 hung-yi-lee-skill/
-├── SKILL.md                              # Skill 進入點
+├── SKILL.md                              # 精簡入口與資料路由
 ├── AGENTS.md                             # Wiki 維護 schema
 ├── scripts/
 │   ├── hungyi_kb.py                      # CLI 工具（搜尋/編譯/圖譜）
@@ -292,6 +333,7 @@ hung-yi-lee-skill/
 │   ├── channel_videos.json               # 頻道 metadata
 │   ├── transcript_index.json             # 逐字稿索引
 │   └── transcripts/*.md                  # 快取的逐字稿
+├── raw/references/                       # 演講投影片文字、轉錄與來源存取記錄
 ├── wiki/
 │   ├── index.md                          # 知識庫入口
 │   ├── topic-map.md                      # 主題地圖
@@ -334,16 +376,15 @@ python3 scripts/hungyi_kb.py lint
 
 ---
 
-## 為什麼這比靜態 RAG 更好
+## 圖譜、搜尋與 Wiki 各自做什麼
 
-| | 靜態 RAG | 這個 Skill |
+| 元件 | 用途 | 限制 |
 |---|---|---|
-| 知識結構 | 平面向量搜尋 | 916 節點知識圖譜 + keyword 索引 |
-| 概念關聯 | 靠 embedding 相似度猜 | 從語料提取的真實關係 |
-| 跨主題發現 | 幾乎不可能 | Surprising Connections 自動浮出 |
-| 教學路線 | 無 | God Nodes + community 結構 |
-| 累積性 | 每次重來 | Wiki + 圖譜持久化，查詢歸檔 |
-| 可追溯 | 不確定來源 | 每條邊標記 EXTRACTED / INFERRED |
+| 逐字稿搜尋 | 找到可引用的段落與時間點 | 目前只有 27 份快取，關鍵字可能漏掉同義說法 |
+| 知識圖譜 | 沿概念、課程與社群找候選來源 | 共現與圖譜路徑需要回到來源驗證 |
+| Markdown Wiki | 保存摘要、交叉連結與有用的問答 | 生成頁需隨來源更新，推論不能冒充逐字稿 |
+
+本專案未提供與其他 RAG 系統的對照實驗，因此不宣稱檢索品質優於所有向量搜尋方案。
 
 ---
 

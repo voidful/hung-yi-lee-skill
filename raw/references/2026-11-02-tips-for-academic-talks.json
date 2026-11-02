@@ -1,0 +1,29 @@
+{
+  "record_type": "talk_source_access",
+  "checked_on": "2026-11-02",
+  "scope": "Hung-yi Lee talk 'My road of becoming an ML YouTuber: Tips for Academic Talks'; user-provided slide deck and recording, not YouTube transcript sync",
+  "speaker": "Hung-yi Lee",
+  "venue": "New In ML workshop, as stated by the speaker at 00:03. Slide notes mention it is his second NeurIPS; the Pokemon GO screenshot on slide 15 shows October 2021. Year not independently verified.",
+  "sources": [
+    {
+      "file": "presentation (v10).pptx",
+      "size_bytes": 9840602,
+      "slides": 46,
+      "cache": "2026-11-02-tips-for-academic-talks-slides.md",
+      "method": "Python standard library (zipfile + xml.etree) extraction of slide text, tables, SmartArt data, picture alt text, and speaker notes in slide order. Images not stored."
+    },
+    {
+      "file": "Unknown.mp4",
+      "size_bytes": 84808264,
+      "duration_seconds": 1830.98,
+      "video": "h264 1280x720",
+      "audio": "mp3 44.1 kHz",
+      "language": "en",
+      "cache": "2026-11-02-tips-for-academic-talks-transcript.md",
+      "method": "ffmpeg to 16 kHz mono PCM; faster-whisper 1.2.1 with model large-v3-turbo on CPU (int8), beam_size 5, vad_filter on, language fixed to en, condition_on_previous_text off. A first pass with the cached small model was used only to read the structure; the stored transcript is the large-v3-turbo output.",
+      "notes": "ASR output, not verified word by word. Names may be misspelled (e.g. 'Misaka Makoto' for Misaka Mikoto). The speaker states at 02:07 that a TTS synthesizer reads the scripted talk after the opening remarks."
+    }
+  ],
+  "derived": "references/presentation-principles.md",
+  "note": "Original media files are not redistributed in the repository. No new interview, knowledge-graph rebuild, YouTube sync, or API model run is implied."
+}

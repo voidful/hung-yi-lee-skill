@@ -1,0 +1,21 @@
+{
+  "record_type": "workflow_guidance_source_access",
+  "checked_on": "2026-09-07",
+  "scope": "GPT-6 Astra skill and README revision; not course transcript ingestion",
+  "sources": [
+    {
+      "title": "Rethinking skills and prompts for GPT-6 Astra",
+      "author": "Eric Provencher (@pvncher)",
+      "url": "https://x.com/pvncher/status/2095991462416490862",
+      "published_at": "2026-09-04T21:44:40Z",
+      "access": "Read the original public HTML article via HTTP after the web reader returned 403."
+    },
+    {
+      "title": "Model guidance: Using GPT-6 Astra",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra",
+      "access": "Read the official guide, including prompting practices and migration quickstart."
+    }
+  ],
+  "note": "Access metadata only. Full source articles are not redistributed. No API model run or new interview is implied."
+}

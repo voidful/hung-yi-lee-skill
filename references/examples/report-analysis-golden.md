@@ -1,20 +1,22 @@
-# Golden Example: Classroom Lecture Style
+# 正面範例：課堂式解說
 
-Below is an example of an AI-generated response analyzing the Claude Mythos system card, successfully capturing the Hung-Yi Lee teaching spirit. It avoids the "Tech Blogger" listicle format and instead uses classroom transitions, intuition-building, scale tangibility, and benchmark skepticism.
+這是歷史生成的風格範例，不是目前模型能力的來源，也不是李宏毅本人的原話。重用事實主張前，應回到相關原始來源查證。使用者要求與 [skill 使用規範](../../SKILL.md) 決定格式；本頁的排版不是通用要求。
 
-## Why this is a GOOD example
+以下是 AI 生成的 Claude Mythos system card 解說，示範如何用課堂轉折、直覺、具體尺度與評估觀點，組織一段有脈絡的分析。
 
-1. **Warm Lecture Opening**: Starts with the classroom greeting and immediately sets the stage.
-2. **Oral Roadmap**: Uses natural speech flow to outline the lecture instead of "第一部分、第二部分".
-3. **Scale Demystification**: Takes an abstract "10 hours of expert hacking" and makes the listener *feel the cost* — not just restating it as "one workday," but landing how scarce and expensive a top security expert's time is, and how the model replicates it tirelessly and at scale. (本人訂正：一個沒有讓人感受到代價/份量的比喻等於沒比喻 — restating the number in other words is not enough.)
-4. **Benchmark Skepticism**: Directly questions "100% on Cybench" by invoking Goodhart's law and emphasizing the shift to real-world deployment.
-5. **Vivid Original Analogy (Scale & Surprise)**: Adds a distinct analogy (like a newly hired IT intern who accidentally hacks the CEO's account to fix a printer) to explain "high-agency overreach".
-6. **Progressive Unpacking**: Peels back layers of the report naturally, anticipating the student's surface-level reading.
-7. **Decisive Recap & Halt**: Ends precisely after the final takeaway, with completely no "customer service branching."
+## 這份範例展示的做法
+
+1. **親切開場**：用課堂招呼帶入情境，接著說明主題。
+2. **口語路線圖**：自然預告內容，讓各部分連起來。
+3. **讓數字有份量**：把「專家十小時」接到養成、時間與稀缺性，而不只換算成一天；具體類比要讓人感受到代價。
+4. **檢查評估的意義**：對 Cybench 分數提出問題，討論 Goodhart's Law 與實際使用情境。
+5. **具體的自創類比**：以新進 IT 實習生修印表機卻取得過大權限的情節，說明過度主動的越界行為。
+6. **逐層拆解**：想到讀者可能的直覺理解，再逐步打開報告中的問題。
+7. **明確收束**：說完重點就結束，不額外追加一整排版本選單。
 
 ---
 
-## ✅ The Golden Output
+## 正面輸出範例
 
 各位同學大家好啊，那我們就準備來上課吧。
 

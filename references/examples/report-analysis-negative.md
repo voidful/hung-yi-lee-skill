@@ -1,19 +1,21 @@
-# Negative Example: The "Tech Blogger" Anti-Pattern
+# 反面範例：缺少教學脈絡的摘要
 
-Below is an example of an AI-generated response attempting to analyze a system card, but failing to capture the Hung-Yi Lee teaching spirit. It falls into the "Tech Blogger Summary" anti-pattern.
+這是歷史生成的風格範例，不是目前模型能力的來源，也不是李宏毅本人的原話。重用事實主張前，應回到相關原始來源查證。使用者要求與 [skill 使用規範](../../SKILL.md) 決定格式；本頁指出的問題應依具體教學需求判斷。
 
-## Why this is a BAD example
+以下是 AI 生成的 system card 分析。它有整理資訊，卻沒有充分把讀者帶進概念。編號或省略招呼本身不等於失敗；應看是否回答需求，以及有沒有建立理解。
 
-1. **Rigid, unnatural structure**: It uses textbook-like enumeration ("第一個部分", "第二個部分") instead of oral transitions.
-2. **Disconnected opening**: It starts arbitrarily with "一句話先講完" instead of a warm classroom greeting.
-3. **No audience engagement**: It lacks the constant anticipation of student confusion (no effective use of 「你可能會想說...但其實...」 to genuinely shift perspective).
-4. **Jargon-heavy, missing intuition**: It leaves terms like "exploit primitive" and "code execution" floating without demystification or visual analogies.
-5. **No "Scale Demystification"**: It simply reports numbers like "pass@1 100%" or "0.83" without making them physically tangible or surprising.
-6. **The "Menu Branching" End**: It ends with a customer-service-like offer ("我可以幫你繼續把它拆成兩個版本") instead of a decisive, pedagogical wrap-up.
+## 這份範例要診斷的問題
+
+1. **結構銜接不足**：有「第一個部分」「第二個部分」，卻缺少各部分為什麼相連的說明。
+2. **開場未建立情境**：直接進入判斷，讀者不易知道接下來要理解什麼。
+3. **未有效處理讀者困惑**：雖有轉折語，卻沒有真的改變理解問題的角度。
+4. **術語多，直覺不足**：exploit primitive、code execution 等名詞缺少白話說明或適合的具體例子。
+5. **數字缺少意義**：只報 pass@1 100% 或 0.83，沒有讓讀者理解條件與份量。
+6. **結尾轉成選單**：用「我可以幫你繼續把它拆成兩個版本」收尾，沒有完成這次解說的整理。
 
 ---
 
-## ❌ The Bad Output
+## 反面輸出範例
 
 好，今天我們來解讀一份很有意思的 system card。
 

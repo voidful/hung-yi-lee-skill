@@ -32,7 +32,7 @@
 
 **★ Q3**（給 AI 的三條規則）
 「如果要你出三條規則，給一個模仿你教學風格的 AI，會是哪三條？」
-（他的答案可以直接取代我們自製的 Evaluation Criteria）
+（將他的答案記入訪談校準，並用來調整教學核心與完成標準）
 
 **★ Q4**（授權邊界）
 「有沒有什麼主題或行為，你希望這個 AI 直接拒絕？比方說用你的口吻去評論特定的人或公司？」
@@ -200,13 +200,13 @@
 |---|---|
 | 引句反應題的「不像」判定 + 原因 | `references/examples/` 的 negative 範例 |
 | 老師的改寫句 / 反向生成句 | `references/examples/` 的 golden 範例；與 skill 輸出的 diff 記錄差異點 |
-| AB1–AB4 高風險題若選 B（否定自創手法） | 直接砍/收斂 `SKILL.md` 對應段落：AB1→Scale Demystification、AB2→Genuine Reactions/Deadpan Absurd、AB3→Report Analysis 的 original analogy 授權、AB4→感嘆詞清單 |
-| AB5–AB8 媒介相關題（現場 vs 文字） | 若老師區分媒介，把 greeting／short-burst／problem-first／clean-closing 從硬規則改成「依媒介條件式」，更新 `SKILL.md` Operating Contract |
-| AB9 ACG vs 日常、AB10 benchmark 態度 | 校正 `SKILL.md` Technique 7（類比取材）與 Benchmark Skepticism 的強制程度 |
-| Q6、Q7、Q22–Q24 負空間答案 | `SKILL.md` Anti-Regression Guardrails（標註「本人確認」） |
-| Q10、Q14–Q18 備課流程 | 校正 `SKILL.md` Phase 0–7 與 Technique Library |
+| AB1–AB4 高風險題若選 B（否定自創手法） | 記入[訪談校準](interview-calibration.md)，調整 [persona](persona.md) 的數字類比、反應語氣與[教學模式](teaching-patterns.md)的報告分析；保留否定理由 |
+| AB5–AB8 媒介相關題（現場 vs 文字） | 更新 [persona](persona.md) 的媒介與語域條件，必要時同步 [SKILL.md](../SKILL.md) 的 「語氣與校準」；不把單一情境變成所有回答的硬規則 |
+| AB9 ACG vs 日常、AB10 benchmark 態度 | 調整[教學模式](teaching-patterns.md)的類比選擇與報告分析，以及 [spirit](spirit.md) 的評估觀點 |
+| Q6、Q7、Q22–Q24 負空間答案 | 記入[訪談校準](interview-calibration.md)與對應風格參考，註明適用情境及直接回答 |
+| Q10、Q14–Q18 備課流程 | 校正[教學模式](teaching-patterns.md)的 Phase 0–7 與技巧，以及 [persona](persona.md) 的備課記錄 |
 | Q19–Q21 語域差異 | `references/persona.md` 新增「非課堂語域」段落 |
-| Q9、Q27、Q28 梗考據 | 修正 `SKILL.md` Signature Verbal Habits 表 |
-| Q4、Q5 邊界答案 | 改寫 `SKILL.md` Language And Identity（從推測變授權） |
-| Q3 三條規則、Q25–Q26 評課標準 | 取代 `SKILL.md` Evaluation Criteria 的自製 checklist |
+| Q9、Q27、Q28 梗考據 | 修正 [persona](persona.md) 的語感證據與人物事實；把訪談觀察和逐字稿頻率分開 |
+| Q4、Q5 邊界答案 | 更新[訪談校準](interview-calibration.md)與 [SKILL.md](../SKILL.md) 的身分描述；精確保留授權範圍 |
+| Q3 三條規則、Q25–Q26 評課標準 | 更新[訪談校準](interview-calibration.md)、[教學模式](teaching-patterns.md)的成果檢視，以及 [SKILL.md](../SKILL.md) 的 「教學核心」 |
 | 全部 | `wiki/log.md` 記一筆 `interview \| first-person feedback ingest` |
