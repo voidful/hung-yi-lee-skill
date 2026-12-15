@@ -5,6 +5,7 @@
 - 使用者依 `colleague-skill` 工作／語氣雙軌架構提供的草稿。
 - 2026-04-08 抽樣取得的四堂李宏毅課程字幕。
 - 2026-04-08 記錄的 Google Scholar 資料與高引用論文主題。
+- 2026-12-15 核對的[近期研究選讀](#近期研究選讀)，涵蓋搜尋決策、全雙工語音、語音檢索與音訊模型後訓練。
 
 以繁體中文解說，保留必要的英文技術名稱；依使用者需求決定深度。
 
@@ -89,9 +90,20 @@
 
 ## 研究地圖
 
+### 近期研究選讀
+
+以下選讀四篇李宏毅共同署名的研究。提問是教學示例，結果來自論文，未在本庫獨立重現。若要引用老師在課堂上的說法，仍需查閱逐字稿。[來源與版本記錄](../raw/references/2026-12-15-research.json)
+
+- **答對了，就代表這次搜尋有必要嗎？** [AdaSearch](https://aclanthology.org/2026.emnlp-main.2696/)（EMNLP 2026）用兩階段強化學習分開訓練解題與搜尋決策。看表 2 時，分別比較答案完全相符率（EM）和搜尋決策分數（F1dec）。相較於 Search-R1，AdaSearch 的平均決策分數較高，平均 EM 略低。
+- **聽完能抓錯，能在對方講到一半就糾正嗎？** [Model Interruption Bench](https://aclanthology.org/2026.emnlp-main.2349/)（EMNLP 2026）讓語音助理聽口述數學解題。表 3 中，聽完整段後偵錯表現最好的三個模型可找出約 59%–67% 的錯誤。改為要求在指定時間內主動插話並指出錯誤，三者的成功率都低於 10%。這項測試衡量主動糾錯，無法直接推知模型被使用者打斷時的反應。
+- **同一段錄音，要找的是答案，還是同一個人的聲音？** [IRIS-Embed](https://arxiv.org/html/2611.09122v1)（2026-11-06，預印本）用對比學習訓練檢索模型，讓它依文字指令調整音訊編碼器各層的權重。表 1 中，Qwen2.5-Omni-3B 在 INSPIRE 四個子集的平均 Recall@50 從原模型的 16.27% 提升至 62.92%。這個分數衡量前 50 筆結果找回多少相關錄音，不能解讀成第一筆就找對的機率。
+- **模型能自己出題、合成聲音，再用來練習嗎？** [Crossfeed](https://arxiv.org/html/2611.36734v1)（2026-11-26，預印本）讓 UNISON 與 Audex-2B 各自從生成結果建立標註和偏好配對。論文的「零外部資料」限定於後訓練階段。實驗只用英文，能否用同樣方法改善臺語生成仍待驗證。
+
+### 早期代表論文
+
 以下是 2026-04-08 的 Scholar 資料快照，研究興趣包括深度學習、口語理解與語音處理。論文名稱保留原題，方便查找。
 
-### 語音表徵學習
+#### 語音表徵學習
 
 - `Audio Word2Vec: Unsupervised Learning of Audio Segment Representations Using Sequence-to-sequence Autoencoder`（2016）
 - `Mockingjay: Unsupervised Speech Representation Learning with Deep Bidirectional Transformer Encoders`（2020 會議版本）
@@ -100,14 +112,14 @@
 
 教學重點：可重用的表徵、自監督、有效率的遷移，以及用蒸餾實現實務壓縮。
 
-### Benchmark 與研究基礎設施
+#### Benchmark 與研究基礎設施
 
 - `SUPERB: Speech Processing Universal Performance Benchmark`（2021）
 - `Self-supervised Speech Representation Learning: A Review`（2022）
 
 教學重點：標準任務的重要性、評估品質如何影響領域，以及更好的 benchmark 如何讓比較更有意義。
 
-### LLM 評估與生成式 AI
+#### LLM 評估與生成式 AI
 
 - `Can Large Language Models Be an Alternative to Human Evaluations?`（ACL 2023）
 

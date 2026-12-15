@@ -1,0 +1,72 @@
+"""Offline checks for the bundled corpus and incremental sync."""
+
+import json
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import networkx as nx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import hungyi_graph as graph
+import hungyi_kb as kb
+
+
+class CourseSearchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads((kb.GRAPH_DIR / "graph.json").read_text())
+        cls.graph = nx.node_link_graph(data, edges="links")
+
+    def test_graph_and_search_reach_lecture_passages(self):
+        for query, expected in [
+            ("Harness Engineering", {"R6fZR_9kmIw"}),
+            ("AI 為什麼會自我修正？", {"m3i2mk5hs8U"}),
+            ("Self-Improving", {"s06mSAGN4gM", "cQLKVzbwN7I"}),
+            ("什麼是上下文工程？", {"lVdajtNpaGI"}),
+            ("KV cache", {"fDQaadKysSA"}),
+        ]:
+            with self.subTest(query=query):
+                result = kb.search(query, limit=2)
+                hits = {v["video_id"] for v in result["results"] if v["passages"]}
+                self.assertTrue(expected <= hits, hits)
+                nodes = graph.query_graph(self.graph, {}, query, tokens=result["tokens"])["results"]
+                self.assertTrue({f"video_{vid}" for vid in expected} <= {n["id"] for n in nodes})
+
+    def test_distinct_chinese_concepts(self):
+        for label in ("語音合成", "語音辨識", "自我成長", "自我修正"):
+            self.assertEqual(self.graph.nodes[f"concept_{label}"]["label"], label)
+
+    def test_title_matching(self):
+        for title in ("AI 能自我修正嗎？從 workflow 到 reasoning", "Tensorflow"):
+            self.assertNotIn("diffusion-and-generation", kb.infer_topics(title))
+        self.assertIn("diffusion-and-generation", kb.infer_topics("Flow-based Generative Model"))
+
+
+class SyncTests(unittest.TestCase):
+    def test_block_stops_batch_and_preserves_cache(self):
+        videos = kb.metadata_entries()[:3]
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            index = root / "index.json"
+            old = {videos[0]["video_id"]: {"status": "fetched", "language": "zh-TW"}}
+            kb.save_json(index, {"videos": old})
+            cached = root / (videos[0]["video_id"] + ".md")
+            cached.write_text("cached")
+            with (
+                patch.object(kb, "TRANSCRIPTS_DIR", root),
+                patch.object(kb, "TRANSCRIPT_INDEX_PATH", index),
+                patch.object(kb, "ensure_dirs"),
+                patch.object(kb, "append_log_entry"),
+                patch.object(kb, "fetch_transcript", return_value=(None, None, "IpBlocked")) as fetch,
+            ):
+                kb.sync_transcripts(3, None, True, kb.DEFAULT_LANGUAGES)
+                fetch.assert_called_once_with(videos[0]["video_id"], kb.DEFAULT_LANGUAGES)
+                self.assertEqual(kb.transcript_index()["videos"], old)
+                self.assertEqual(cached.read_text(), "cached")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -39,7 +39,7 @@ CONCEPT_PATTERNS: list[tuple[str, re.Pattern]] = [
         r"Transformer|SUPERB|SoundStream|EnCodec|DAC|SpeechTokenizer|"
         r"Moshi|VoiceCraft|SwinTransformer|ViT|DALL-?E|Diffusion|"
         r"FlashAttention|RoPE|LoRA|DPO|RLHF|SFT|PPO|GRPO|"
-        r"GAN|VAE|Flow|Codec|Tokenizer)\b",
+        r"GAN|VAE|Flow|Codec|Tokenizer|Harness)\b",
         re.IGNORECASE,
     )),
     ("zh_concept", re.compile(
@@ -48,7 +48,7 @@ CONCEPT_PATTERNS: list[tuple[str, re.Pattern]] = [
         r"損失函數|梯度下降|反向傳播|過擬合|正則化|"
         r"上下文工程|機器學習|深度學習|自然語言處理|"
         r"語音辨識|語音合成|語音分離|語音轉換|"
-        r"模型編輯|模型合併|終身學習|"
+        r"模型編輯|模型合併|終身學習|自我修正|自我成長|自我反思|"
         r"推理|評估|基準測試|解剖|可解釋性)"
     )),
 ]
@@ -75,6 +75,24 @@ def normalize_concept(raw: str) -> str:
     # Collapse whitespace
     normalized = re.sub(r"\s+", " ", normalized)
     return normalized
+
+
+def slug(text: str) -> str:
+    """Node-id-safe slug that PRESERVES CJK. The old inline pattern
+    (`[^a-zA-Z0-9_]` -> `_`) mapped every CJK char to `_`, so distinct
+    Chinese concepts of the same length collapsed into ONE node id
+    (e.g. 語音合成 and 語音辨識 both -> `concept_____`). Keep ASCII alnum
+    plus kana (U+3040-30FF), 〇, CJK Ext-A, the basic ideographs, and the
+    compatibility ideographs; collapse everything else to single
+    underscores (this also normalizes ASCII runs — `a  (b)` -> `a_b` —
+    which is an id CHANGE vs the old per-char mapping; safe because the
+    graph is fully rebuilt from source on every `graph build` and node
+    ids are never persisted across builds)."""
+    lowered = text.lower()
+    out = re.sub(
+        r"[^a-z0-9぀-ヿ〇㐀-䶿一-鿿豈-﫿]+",
+        "_", lowered)
+    return out.strip("_") or "_"
 
 
 def extract_concepts_from_text(text: str) -> list[dict]:
@@ -156,7 +174,7 @@ def extract_from_transcript(path: Path) -> dict:
 
     # Concept nodes + edges to video
     for concept_text, count in concept_counts.items():
-        concept_id = f"concept_{re.sub(r'[^a-zA-Z0-9_]', '_', concept_text.lower())}"
+        concept_id = f"concept_{slug(concept_text)}"
         nodes.append({
             "id": concept_id,
             "label": concept_text,
@@ -176,7 +194,7 @@ def extract_from_transcript(path: Path) -> dict:
 
     # Series edge
     if series:
-        series_id = f"series_{re.sub(r'[^a-zA-Z0-9_]', '_', series.lower())}"
+        series_id = f"series_{slug(series)}"
         nodes.append({
             "id": series_id,
             "label": series,
@@ -244,7 +262,7 @@ def extract_from_metadata(video: dict) -> dict:
         concept_counts[c["raw"]] += 1
 
     for concept_text, count in concept_counts.items():
-        concept_id = f"concept_{re.sub(r'[^a-zA-Z0-9_]', '_', concept_text.lower())}"
+        concept_id = f"concept_{slug(concept_text)}"
         nodes.append({
             "id": concept_id,
             "label": concept_text,
@@ -263,7 +281,7 @@ def extract_from_metadata(video: dict) -> dict:
         })
 
     if series:
-        series_id = f"series_{re.sub(r'[^a-zA-Z0-9_]', '_', series.lower())}"
+        series_id = f"series_{slug(series)}"
         nodes.append({
             "id": series_id,
             "label": series,
@@ -318,7 +336,7 @@ def extract_from_wiki_topic(path: Path) -> dict:
         concept_counts[c["raw"]] += 1
 
     for concept_text, count in concept_counts.most_common(15):
-        concept_id = f"concept_{re.sub(r'[^a-zA-Z0-9_]', '_', concept_text.lower())}"
+        concept_id = f"concept_{slug(concept_text)}"
         nodes.append({
             "id": concept_id,
             "label": concept_text,
@@ -355,7 +373,7 @@ def extract_from_reference(path: Path) -> dict:
         concept_counts[c["raw"]] += 1
 
     for concept_text, count in concept_counts.most_common(20):
-        concept_id = f"concept_{re.sub(r'[^a-zA-Z0-9_]', '_', concept_text.lower())}"
+        concept_id = f"concept_{slug(concept_text)}"
         nodes.append({
             "id": concept_id,
             "label": concept_text,
@@ -581,11 +599,13 @@ def suggest_questions(G: "nx.Graph", partition: dict[str, int], community_labels
 # ---------------------------------------------------------------------------
 
 
-def query_graph(G: "nx.Graph", partition: dict[str, int], query: str, budget: int = 20) -> dict:
+def query_graph(G: "nx.Graph", partition: dict[str, int], query: str, budget: int = 20,
+                *, tokens: list[str] | None = None) -> dict:
     """BFS-style query: find nodes matching the query, then explore neighbors."""
     import networkx as nx
 
-    tokens = [t.lower().strip() for t in re.split(r"[\s,;:()\"'`/]+", query) if t.strip()]
+    if tokens is None:
+        tokens = [t.lower().strip() for t in re.split(r"[\s,;:()\"'`/]+", query) if t.strip()]
     tokens = [t for t in tokens if len(t) >= 2]
 
     # For Chinese tokens, also generate 2-char sub-tokens for partial matching
@@ -991,6 +1011,15 @@ def build_full_graph(
         stats["reference_docs"] += 1
         stats["files_processed"] += 1
     print(f"  References: {stats['reference_docs']}")
+
+    # Keep provenance portable when the skill moves between checkouts.
+    root = Path(__file__).resolve().parents[1]
+    for extraction in extractions:
+        for item in extraction["nodes"] + extraction["edges"]:
+            if item.get("source_file"):
+                source = Path(item["source_file"])
+                if source.is_relative_to(root):
+                    item["source_file"] = source.relative_to(root).as_posix()
 
     # 5. Build graph
     print("Building graph...")

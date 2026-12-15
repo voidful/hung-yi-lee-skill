@@ -1,3 +1,4 @@
+
 # 查詢指南
 
 這套流程適用於以課程證據支持的教學問答。倉庫維護請讀 [AGENTS.md](../AGENTS.md)，教學規範見 [SKILL.md](../SKILL.md)。預設使用繁體中文，依使用者明確要求調整語言、篇幅與格式。
@@ -21,6 +22,8 @@ python3 scripts/hungyi_kb.py search "self-attention" --limit 8
 
 4. 開啟 `raw/youtube/transcripts/` 中命中的段落，讀取足以支持主張的上下文。初次搜尋沒有結果時，可換相關的中英文詞彙；CLI 不可用時，直接搜尋 Markdown。
 5. 引用實際讀過的影片標題、網址與時間點。只命中標題，只能確認候選來源，不能當成逐字稿證據。
+
+問到 Harness Engineering、Self-Correction 或 Self-Improving，可以從[機器學習 2026 春季導讀](ml-2026.md)找段落，用 `harness`、`自我修正`、`自我成長` 查原文。需要解釋課堂圖表時，核對對應投影片並註明頁碼。若只有字幕，請說明無法確認畫面細節。
 
 圖譜路徑是檢索線索。`EXTRACTED` 包含提及與歸屬，`INFERRED` 包含共現，`AMBIGUOUS` 標示不確定；這些標籤本身不證明因果或概念關係。
 

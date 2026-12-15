@@ -1,0 +1,49 @@
+{
+  "record_type": "research_source_access",
+  "checked_on": "2026-12-15",
+  "scope": "李宏毅共同署名的四篇研究選讀。核對原文作者、機構、版本、方法與評估條件，未重新執行實驗或核驗模型與資料下載狀態。",
+  "identity": {
+    "name": "Hung-yi Lee",
+    "affiliation": "National Taiwan University",
+    "profile": "https://scholars.lib.ntu.edu.tw/entities/person/0897e0f8-f71a-40d3-a313-62f0c81793df",
+    "check": "比對論文首頁的姓名與臺大署名，兩篇 arXiv 預印本另比對臺大個人頁列出的信箱。"
+  },
+  "sources": [
+    {
+      "title": "AdaSearch: Balancing Parametric Knowledge and Search in Large Language Models via Reinforcement Learning",
+      "authors": ["Tzu-Han Lin", "Wei-Lin Chen", "Chen-An Li", "Hung-yi Lee", "Yun-Nung Chen", "Yu Meng"],
+      "version": "EMNLP 2026",
+      "published": "2026-10",
+      "url": "https://aclanthology.org/2026.emnlp-main.2696/",
+      "full_text": "https://aclanthology.org/2026.emnlp-main.2696.pdf",
+      "evidence": "摘要、表 2 和第 5.2 節。比較同一基底模型下 AdaSearch 與 Search-R1 的跨資料集平均 F1dec 和 EM。決策分數與答案正確性分開報告。"
+    },
+    {
+      "title": "Model Interruption Bench: Evaluating Real-Time Error Correction in Full-Duplex Voice Agents",
+      "authors": ["Shih-Yun Shan Kuan", "Cheng-Han Chiang", "Guan-Ting Lin", "Hung-yi Lee"],
+      "version": "EMNLP 2026",
+      "published": "2026-10",
+      "url": "https://aclanthology.org/2026.emnlp-main.2349/",
+      "full_text": "https://aclanthology.org/2026.emnlp-main.2349.pdf",
+      "evidence": "第 5.3 節、表 3。GSM8K 口述解題中，Full 與全雙工兩種條件下的 TP% 分別為 Gemini 2.5 的 66.5 與 8.3、Gemini 3.1 的 62.7 與 0.3、GPT-4o 的 59.4 與 2.3。分母為含錯誤的樣本。"
+    },
+    {
+      "title": "Improving Large Audio-Language Model Embedding Baselines for Instruction-Aware Speech Retrieval",
+      "authors": ["Chen-An Li", "Cheng-Han Chiang", "Hung-yi Lee"],
+      "version": "arXiv:2611.09122v1",
+      "submitted": "2026-11-06",
+      "url": "https://arxiv.org/abs/2611.09122",
+      "full_text": "https://arxiv.org/html/2611.09122v1",
+      "evidence": "第 5.1、5.3 節與表 1。Qwen2.5-Omni-3B 原模型與 IRIS-Embed 的 INSPIRE 四子集宏平均 Recall@50 為 16.27% 與 62.92%。45.15% 是另一個基準 ECAPA-TDNN 的得分。"
+    },
+    {
+      "title": "Crossfeed: Self-Improving Unified Audio Models across Understanding, Judging, and Generation with Zero External Data",
+      "authors": ["Yu-Xiang Lin", "Hung-yi Lee"],
+      "version": "arXiv:2611.36734v1 (work in progress)",
+      "submitted": "2026-11-26",
+      "url": "https://arxiv.org/abs/2611.36734",
+      "full_text": "https://arxiv.org/html/2611.36734v1",
+      "evidence": "第 1 節、圖 1 和 Limitations。以既有模型生成後訓練資料，實驗限英文，成效受基底模型既有能力限制。"
+    }
+  ]
+}

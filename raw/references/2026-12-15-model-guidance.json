@@ -1,0 +1,33 @@
+{
+  "record_type": "workflow_guidance_source_access",
+  "checked_on": "2026-12-15",
+  "publisher": "OpenAI",
+  "scope": "模型設定與提示方式，供本地 skill 維護參考。未呼叫付費 API，未比較模型品質，與李宏毅課程內容分開歸屬。",
+  "sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "section": "2026-12-11",
+      "evidence": "GPT-6.3 Astra 發布記錄、音訊輸入與影片工具。"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models",
+      "evidence": "旗艦型號 gpt-6.3-astra，日常工作成本考量可參考 gpt-6.2-sol。"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "evidence": "模型 ID、知識截止日 2026-05-18、固定推理強度與 persistent reasoning 的差異。"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra",
+      "evidence": "Responses API 遷移、Pro 與 Ultrafast 限制、保留必要規範及依證據回應質疑。"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/audio-understanding",
+      "evidence": "Responses API 音訊輸入。"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+      "evidence": "video_read 對指定片段取樣，影片檔須由應用程式提供。"
+    }
+  ]
+}

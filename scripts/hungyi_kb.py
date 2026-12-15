@@ -74,6 +74,9 @@ TOPIC_RULES = {
             "ai agent",
             "agent",
             "context engineering",
+            "harness engineering",
+            "自我修正",
+            "自我成長",
             "openclaw",
             "小龍蝦",
         ],
@@ -92,7 +95,10 @@ TOPIC_RULES = {
         "label": "Diffusion And Generation",
         "keywords": [
             "diffusion",
-            "flow",
+            "flow-based",
+            "flow matching",
+            "flow-matching",
+            "flow model",
             "生成",
             "autoregressive",
             "接龍",
@@ -133,21 +139,19 @@ TOPIC_RULES = {
 }
 
 STYLE_MARKERS = [
-    "今天",
-    "課程目標",
-    "我們先",
-    "接下來",
-    "所以",
-    "但是",
-    "為什麼",
-    "真正",
-    "注意",
-    "總之",
+    "所以", "今天", "但是", "比如說", "接下來", "假設", "為什麼", "真正",
+    "也許", "這樣子", "而已", "總之", "等一下", "啦", "有沒有", "你會發現",
+    "同學", "作業", "跟大家", "我們先", "神奇", "我這邊", "想像", "我們說",
+    "厲害", "怎麼辦", "所謂", "期待", "注意", "我覺得", "想想看", "嘛",
+    "事實上", "舉例來說", "奇怪", "就結束了", "也就是說", "對不對",
+    "你想想", "就好了", "莫名其妙", "號稱", "下課", "課程目標",
 ]
 
 STOP_QUERY_TOKENS = {
     "什麼",
     "什麼是",
+    "是什麼",
+    "為什麼會",
     "請問",
     "老師",
     "如何",
@@ -160,6 +164,20 @@ STOP_QUERY_TOKENS = {
     "is",
     "are",
 }
+
+# Course schedules, titles and subtitles often use different languages for
+# the same term. Keep multiword terms together so "engineering" alone cannot
+# turn a Harness Engineering search into a Context Engineering search.
+COURSE_TERMS = (
+    ("harness engineering", "harness"),
+    ("context engineering", "上下文工程"),
+    ("self-correction", "self correction", "自我修正"),
+    ("self-improving", "self improving", "自我成長"),
+    ("flash attention", "flashattention"),
+    ("self-attention", "self attention", "自注意力機制"),
+    ("attention", "注意力機制"),
+    ("kv cache", "kv-cache"),
+)
 
 
 def ensure_dirs() -> None:
@@ -208,7 +226,8 @@ def save_json(path: Path, data) -> None:
 def run_yt_dlp_json(url: str, flat: bool = False) -> dict:
     cmd = ["yt-dlp"]
     if flat:
-        cmd.append("--flat-playlist")
+        # YouTube may otherwise serve translated, truncated titles for this channel.
+        cmd.extend(["--flat-playlist", "--extractor-args", "youtube:lang=zh-TW"])
     cmd.extend(["-J", url])
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
@@ -220,6 +239,8 @@ def parse_series(title: str) -> str:
     title = title.strip()
     if title.startswith("【") and "】" in title:
         return title[1 : title.index("】")].strip()
+    if title.endswith((" (上集)", " (下集)")):
+        return title.rsplit(" ", 1)[0]
     if ":" in title:
         return title.split(":", 1)[0].strip()
     if "：" in title:
@@ -323,6 +344,8 @@ def sync_metadata(channel_url: str) -> None:
                 "topics": infer_topics(title),
             }
         )
+    if not videos or len({v["video_id"] for v in videos}) != len(videos):
+        raise RuntimeError("Empty or duplicate video list. Previous channel index preserved.")
     save_json(
         CHANNEL_INDEX_PATH,
         {
@@ -350,6 +373,7 @@ def fetch_transcript(video_id: str, languages: list[str]) -> tuple[list[dict] | 
         from youtube_transcript_api import YouTubeTranscriptApi
         from youtube_transcript_api._errors import (
             NoTranscriptFound,
+            RequestBlocked,
             TranscriptsDisabled,
             VideoUnavailable,
         )
@@ -362,6 +386,8 @@ def fetch_transcript(video_id: str, languages: list[str]) -> tuple[list[dict] | 
     api = YouTubeTranscriptApi()
     try:
         fetched = api.fetch(video_id, languages=languages)
+    except RequestBlocked as exc:
+        return None, None, type(exc).__name__
     except (NoTranscriptFound, TranscriptsDisabled, VideoUnavailable) as exc:
         return None, None, type(exc).__name__
     except Exception as exc:  # noqa: BLE001
@@ -434,18 +460,23 @@ def sync_transcripts(limit: int | None, title_contains: str | None, force: bool,
 
         rows, language, error = fetch_transcript(video_id, languages)
         if rows is None:
-            idx["videos"][video_id] = {
-                "title": video["title"],
-                "url": video["url"],
-                "status": "missing" if "NoTranscript" in (error or "") or "Disabled" in (error or "") else "error",
-                "error": error,
-                "updated_at": now_iso(),
-            }
+            missing = error in {"NoTranscriptFound", "TranscriptsDisabled"}
+            if not path.exists():
+                idx["videos"][video_id] = {
+                    "title": video["title"],
+                    "url": video["url"],
+                    "status": "missing" if missing else "error",
+                    "error": error,
+                    "updated_at": now_iso(),
+                }
             print(f"[skip] {video_id} | {video['title']} | {error}")
-            if idx["videos"][video_id]["status"] == "missing":
+            if missing:
                 missing_now += 1
             else:
                 error_now += 1
+            if error in {"IpBlocked", "RequestBlocked"}:
+                print("YouTube blocked requests. Saving progress and stopping this batch.")
+                break
             continue
 
         path = write_transcript_markdown(video, rows, language)
@@ -484,27 +515,20 @@ def sync_transcripts(limit: int | None, title_contains: str | None, force: bool,
 
 
 def transcript_stats() -> dict:
-    idx = transcript_index()
     fetched_count = 0
     total_segments = 0
-    total_lines = 0
     markers = Counter()
     for path in sorted(TRANSCRIPTS_DIR.glob("*.md")):
-        text = path.read_text()
-        total_lines += len(text.splitlines())
+        rows = parse_transcript_lines(path)
+        text = "\n".join(row["text"] for row in rows)
         for marker in STYLE_MARKERS:
             markers[marker] += text.count(marker)
-        match = re.search(r"segment_count: (\d+)", text)
-        if match:
-            total_segments += int(match.group(1))
+        total_segments += len(rows)
         fetched_count += 1
     return {
         "fetched_count": fetched_count,
         "total_segments": total_segments,
-        "total_lines": total_lines,
         "markers": markers,
-        "index_summary": idx.get("summary", {}),
-        "status_breakdown": Counter(item.get("status", "unknown") for item in idx.get("videos", {}).values()),
     }
 
 
@@ -542,44 +566,34 @@ def compile_wiki() -> None:
             by_topic[topic].append(video)
 
     index_text = f"""
-# Hung-Yi Lee AI Knowledge Base
+# 李宏毅 AI 課程知識庫
 
-This wiki follows a Karpathy-style pattern:
+## 資料快照
 
-- `raw/` stores source data such as channel metadata and cached transcripts.
-- `wiki/` stores compiled markdown indexes and maps.
-- `AGENTS.md` is the schema that tells the LLM how to maintain the wiki.
-- `scripts/hungyi_kb.py` updates and queries the knowledge base.
+- 頻道索引更新時間 `{load_json(CHANNEL_INDEX_PATH, {}).get('generated_at', 'unknown')}`
+- 公開影片 `{len(videos)}` 支
+- 快取逐字稿 `{tstats['fetched_count']}` 份，共 `{tstats['total_segments']}` 個字幕片段
 
-## Current Snapshot
+## 查課程與研究
 
-- Metadata sync time: `{load_json(CHANNEL_INDEX_PATH, {}).get('generated_at', 'unknown')}`
-- Public video count: `{len(videos)}`
-- Cached transcript files: `{tstats['fetched_count']}`
-- Cached transcript segments: `{tstats['total_segments']}`
+- [主題地圖](./topic-map.md) · [查詢指南](./query-playbook.md) · [影片與系列](./video-catalog.md)
+- [2026 春季機器學習](./ml-2026.md) - Harness Engineering、自我修正與自我成長的逐字稿和投影片
+- [近期研究選讀](../references/work.md#近期研究選讀) - 搜尋決策、全雙工語音、語音檢索與音訊模型後訓練
+- [教學語料](./teaching-style.md) · [字幕涵蓋範圍](./coverage.md) · [維護記錄](./log.md)
 
-## Read This First
-
-- [video-catalog.md](./video-catalog.md) - video and series catalog
-- [topic-map.md](./topic-map.md) - concept clusters inferred from the corpus
-- [teaching-style.md](./teaching-style.md) - distilled lecture patterns
-- [coverage.md](./coverage.md) - transcript coverage and fetch status
-- [query-playbook.md](./query-playbook.md) - how to answer against the wiki
-- [log.md](./log.md) - chronological maintenance log
-
-## Filed Query Notes
+## 已歸檔的問答筆記
 """
     if query_notes:
         latest_notes = "\n".join(
-            f"- [queries/{path.name}](./queries/{path.name})" for path in query_notes[-10:]
+            f"- [queries/{path.name}](./queries/{path.name})" for path in query_notes
         )
         index_text += f"\n{latest_notes}\n"
     else:
-        index_text += "\n- No query notes filed yet.\n"
+        index_text += "\n尚無問答筆記。\n"
 
     index_text += f"""
 
-## Quick Commands
+## 常用指令
 
 ```bash
 python3 scripts/hungyi_kb.py sync-metadata
@@ -603,23 +617,19 @@ python3 scripts/hungyi_kb.py lint
                 gdata = json.loads(graph_json.read_text(encoding="utf-8"))
                 n_nodes = len(gdata.get("nodes", []))
                 n_edges = len(gdata.get("links", []))
-                graph_stats = f" (`{n_nodes}` nodes, `{n_edges}` edges)"
+                graph_stats = f"（`{n_nodes}` 個節點、`{n_edges}` 條邊）"
             except Exception:
                 pass
         index_text += f"""
-## Knowledge Graph{graph_stats}
+## 知識圖譜{graph_stats}
 
-- [GRAPH_REPORT.md](./graph/GRAPH_REPORT.md) — god nodes, surprising connections, suggested questions
-- [graph.html](./graph/graph.html) — interactive visualization (open in browser)
-- Graph JSON: `wiki/graph/graph.json` (query with `python3 scripts/hungyi_kb.py graph query "<question>"`)
+- [圖譜報告](./graph/GRAPH_REPORT.md) · [互動圖譜](./graph/graph.html) · [圖譜資料](./graph/graph.json)
 """
 
     index_text += """
-## Notes
+## 使用範圍
 
-- Answers should prefer transcript-grounded evidence whenever possible.
-- If a transcript is missing, the skill should fall back to topic pages, metadata, and the curated references.
-- This wiki is intentionally markdown-first so an LLM can maintain it incrementally.
+標題與圖譜可定位課程。引用講者說法請核對 `raw/youtube/transcripts/` 的影片與時間。其他來源見[來源記錄](../references/sources.md)，維護方式見 [AGENTS.md](../AGENTS.md)。
 """
     write_markdown(WIKI_DIR / "index.md", index_text)
 
@@ -649,43 +659,42 @@ python3 scripts/hungyi_kb.py lint
         topic_lines.append("")
     write_markdown(WIKI_DIR / "topic-map.md", "\n".join(topic_lines))
 
-    status_breakdown = tstats["status_breakdown"]
     transcript_idx = transcript_index()
+    status_breakdown = Counter()
     pending_by_series = Counter()
     for video in videos:
         info = transcript_idx.get("videos", {}).get(video["video_id"], {})
-        status = info.get("status")
+        status = info.get("status", "unattempted")
+        status_breakdown[status] += 1
         if status not in {"fetched", "cached"}:
             pending_by_series[video["series"]] += 1
 
     coverage_lines = [
-        "# Coverage",
+        "# 字幕涵蓋範圍",
         "",
-        "Transcript cache coverage across the indexed channel.",
+        f"- 頻道影片 `{len(videos)}` 支",
+        f"- 快取逐字稿 `{tstats['fetched_count']}` 份，共 `{tstats['total_segments']}` 個字幕片段",
         "",
-        f"- Indexed videos: `{len(videos)}`",
-        f"- Cached transcripts: `{tstats['fetched_count']}`",
-        f"- Total transcript segments: `{tstats['total_segments']}`",
+        "## 抓取狀態",
         "",
-        "## Transcript Status Breakdown",
+        "每支影片採用索引中最後一次同步的狀態。`missing` 表示該次未取得偏好語言字幕，"
+        "`error` 表示抓取失敗，`unattempted` 表示尚無同步記錄。",
         "",
     ]
     for status, count in status_breakdown.most_common():
         coverage_lines.append(f"- `{status}`: {count}")
-    coverage_lines.extend(["", "## Series With The Most Remaining Uncached Videos", ""])
+    coverage_lines.extend(["", "## 尚未快取影片數最多的系列", ""])
     for series, count in pending_by_series.most_common(20):
         coverage_lines.append(f"- `{series}`: {count}")
     write_markdown(WIKI_DIR / "coverage.md", "\n".join(coverage_lines))
 
     style_lines = [
-        "# Teaching Style",
+        "# 教學語料與表達方式",
         "",
-        "This page is compiled from cached transcripts plus the curated references.",
+        f"統計 `{tstats['fetched_count']}` 份逐字稿的 `{tstats['total_segments']}` 個帶時間字幕片段，"
+        "逐段計算字串出現次數，排除標題與檔頭。快取範圍見[涵蓋率](coverage.md)。",
         "",
-        f"- Cached transcript files: `{tstats['fetched_count']}`",
-        f"- Cached transcript segments: `{tstats['total_segments']}`",
-        "",
-        "## Recurrent Markers In Cached Transcripts",
+        "## 常見用語",
         "",
     ]
     for marker, count in tstats["markers"].most_common():
@@ -693,23 +702,19 @@ python3 scripts/hungyi_kb.py lint
     style_lines.extend(
         [
             "",
-            "## Stable Lecture Pattern",
+            "## 用於教學",
             "",
-            "1. Warm greeting.",
-            "2. State today's topic and lesson goal.",
-            "3. Give a roadmap such as `我們先... 接著... 最後...`.",
-            "4. Explain the system as a black box first.",
-            "5. Open the box and describe the mechanism.",
-            "6. Point out caveats, limitations, or open problems.",
+            "完整課程常先招呼、交代目標，再用「我們先……接著……最後……」引導聽眾。"
+            "短答可直接切入問題。用具體例子說清楚輸入、輸出與目標，再解釋機制、常見誤解和限制。",
             "",
-            "## Answering Preference",
-            "",
-            "- intuition before derivation",
-            "- mechanism before jargon overload",
-            "- concrete examples before abstraction drift",
-            "- transcript-grounded teaching voice over generic textbook tone",
+            "用語頻率只描述本批字幕。早期樣本與舉例用語的比較見[教學語氣](../references/persona.md)。"
+            "選擇教學方法時以[訪談校準](../references/interview-calibration.md)為參考。",
         ]
     )
+    markers = tstats["markers"]
+    if markers["舉例來說"]:
+        ratio = markers["比如說"] / markers["舉例來說"]
+        style_lines.extend(["", f"本批字幕裡，「比如說」的出現次數約為「舉例來說」的 {ratio:.1f} 倍。"])
     write_markdown(WIKI_DIR / "teaching-style.md", "\n".join(style_lines))
 
     query_playbook = """
@@ -736,6 +741,8 @@ python3 scripts/hungyi_kb.py search "self-attention" --limit 8
 
 4. 開啟 `raw/youtube/transcripts/` 中命中的段落，讀取足以支持主張的上下文。初次搜尋沒有結果時，可換相關的中英文詞彙；CLI 不可用時，直接搜尋 Markdown。
 5. 引用實際讀過的影片標題、網址與時間點。只命中標題，只能確認候選來源，不能當成逐字稿證據。
+
+問到 Harness Engineering、Self-Correction 或 Self-Improving，可以從[機器學習 2026 春季導讀](ml-2026.md)找段落，用 `harness`、`自我修正`、`自我成長` 查原文。需要解釋課堂圖表時，核對對應投影片並註明頁碼。若只有字幕，請說明無法確認畫面細節。
 
 圖譜路徑是檢索線索。`EXTRACTED` 包含提及與歸屬，`INFERRED` 包含共現，`AMBIGUOUS` 標示不確定；這些標籤本身不證明因果或概念關係。
 
@@ -805,14 +812,25 @@ python3 scripts/hungyi_kb.py build-brief "什麼是 attention" --limit 8
 
 
 def tokenize_query(query: str) -> list[str]:
-    raw = re.split(r"[\s,;:()\"'`/]+", query.lower())
+    remaining = " ".join(query.lower().split())
     tokens = []
-    for token in raw:
-        token = token.strip()
-        if not token or token in STOP_QUERY_TOKENS:
+    for terms in COURSE_TERMS:
+        for term in terms:
+            pattern = re.escape(term)
+            if term.isascii():
+                pattern = rf"(?<![a-z0-9-]){pattern}(?![a-z0-9-])"
+            remaining, count = re.subn(pattern, " ", remaining)
+            if count:
+                tokens.extend(terms)
+    words = re.split(r"[\s,;:()\"'`/，。！？、：；（）?!]+", remaining)
+    has_course_term = bool(tokens)
+    for word in words:
+        if not word or word in STOP_QUERY_TOKENS:
             continue
-        tokens.append(token)
-    return tokens
+        if has_course_term and (word == "ai" or re.fullmatch(r"[\u4e00-\u9fff]", word)):
+            continue
+        tokens.append(word)
+    return list(dict.fromkeys(tokens))
 
 
 def transcript_snippets(path: Path, tokens: list[str], snippet_limit: int) -> list[str]:
@@ -1063,7 +1081,7 @@ def run_graph_query(query: str) -> None:
     G = nx_json.node_link_graph(data, edges="links")
     partition = {n: d.get("community", 0) for n, d in G.nodes(data=True)}
 
-    result = query_graph(G, partition, query)
+    result = query_graph(G, partition, query, tokens=tokenize_query(query))
 
     print(f"Query: {result['query']}")
     print(f"Tokens: {', '.join(result['tokens'])}")
@@ -1106,12 +1124,12 @@ def run_graph_report() -> None:
     community_labels = label_communities(G, partition)
 
     stats = {
-        "files_processed": G.number_of_nodes(),
         "transcripts": sum(1 for _, d in G.nodes(data=True) if d.get("type") == "video" and not d.get("metadata_only")),
         "metadata_only": sum(1 for _, d in G.nodes(data=True) if d.get("metadata_only")),
         "topic_pages": sum(1 for _, d in G.nodes(data=True) if d.get("type") == "topic"),
         "reference_docs": sum(1 for _, d in G.nodes(data=True) if d.get("type") == "reference"),
     }
+    stats["files_processed"] = sum(stats.values())
 
     report = generate_report(G, partition, community_labels, stats)
     report_path = GRAPH_DIR / "GRAPH_REPORT.md"

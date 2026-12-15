@@ -1,10 +1,11 @@
 # Video Catalog
 
-Total indexed videos: `478`
+Total indexed videos: `482`
 
 ## [Standalone Talks](./series/standalone-talks.md)
-Count: `148`
+Count: `149`
 
+- `m3i2mk5hs8U` [AI 能自我修正嗎？從 decoding、workflow 到 reasoning 的技術發展整理](https://www.youtube.com/watch?v=m3i2mk5hs8U)
 - `Ll-wk8x3G_g` [如何讓 Transformer 知道輸入 Token 的順序？Absolute、Relative、RoPE、到沒有 Positional Embedding](https://www.youtube.com/watch?v=Ll-wk8x3G_g)
 - `2rcJdFuNbZQ` [解剖小龍蝦 — 以 OpenClaw 為例介紹 AI Agent 的運作原理](https://www.youtube.com/watch?v=2rcJdFuNbZQ)
 - `CgQ3lUOpXgc` [GPT-4o 背後可能的語音技術猜測](https://www.youtube.com/watch?v=CgQ3lUOpXgc)
@@ -29,8 +30,7 @@ Count: `148`
 - `SNT7LAGsLDY` [[線性代數] 這門課在學什麼？](https://www.youtube.com/watch?v=SNT7LAGsLDY)
 - `tRDF_w700Uw` [[DLHLP 2020] Dialogue State Tracking (as Question Answering)](https://www.youtube.com/watch?v=tRDF_w700Uw)
 - `SX6_1-mvkWk` [[TA 補充課] More about Lifelong Learning (由助教楊舒涵同學講授)](https://www.youtube.com/watch?v=SX6_1-mvkWk)
-- `mk6v2raVGfk` [[DLHLP 2020] Controllable Chatbot](https://www.youtube.com/watch?v=mk6v2raVGfk)
-- ... and 123 more
+- ... and 124 more
 
 ## [機器學習2021](./series/機器學習2021.md)
 Count: `40`
@@ -189,6 +189,12 @@ Count: `2`
 
 - `Bywo7m6ySlk` [[DLHLP 2020] BERT and its family - ELMo, BERT, GPT, XLNet, MASS, BART, UniLM, ELECTRA, and more](https://www.youtube.com/watch?v=Bywo7m6ySlk)
 - `1_gRK9EIQpc` [[DLHLP 2020] BERT and its family - Introduction and Fine-tune](https://www.youtube.com/watch?v=1_gRK9EIQpc)
+
+## [AI 要跨越盧比孔河了嗎？自我成長的 AI 離我們多遠](./series/ai-要跨越盧比孔河了嗎-自我成長的-ai-離我們多遠.md)
+Count: `2`
+
+- `cQLKVzbwN7I` [AI 要跨越盧比孔河了嗎？自我成長的 AI 離我們多遠 (下集)](https://www.youtube.com/watch?v=cQLKVzbwN7I)
+- `s06mSAGN4gM` [AI 要跨越盧比孔河了嗎？自我成長的 AI 離我們多遠 (上集)](https://www.youtube.com/watch?v=s06mSAGN4gM)
 
 ## [Linear Algebra Lecture 31](./series/linear-algebra-lecture-31.md)
 Count: `2`
@@ -765,6 +771,11 @@ Count: `1`
 Count: `1`
 
 - `Xb1x4ZgV6iM` [GAN Lecture 9 (2018): Sequence Generation](https://www.youtube.com/watch?v=Xb1x4ZgV6iM)
+
+## [Harness Engineering](./series/harness-engineering.md)
+Count: `1`
+
+- `R6fZR_9kmIw` [Harness Engineering：有時候語言模型不是不夠聰明，只是沒有人類好好引導](https://www.youtube.com/watch?v=R6fZR_9kmIw)
 
 ## [Linear Algebra Lecture 1](./series/linear-algebra-lecture-1.md)
 Count: `1`

@@ -1,0 +1,46 @@
+{
+  "record_type": "course_source_access",
+  "checked_on": "2026-12-15",
+  "course": "Hung-yi Lee, Machine Learning 2026 Spring",
+  "schedule": "https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php",
+  "scope": "四堂課的日期依官方課表，非影片發布日。以課表核對影片 ID，使用 pypdf 抽取官方 PDF 文字並核對指定頁次，頁碼從 1 起算。原始投影片未收入倉庫。影片時間按另行同步的 zh-TW 字幕定位。",
+  "sources": [
+    {
+      "class_date": "2026-04-10",
+      "topic": "Harness Engineering",
+      "video_id": "R6fZR_9kmIw",
+      "slides": "https://speech.ee.ntu.edu.tw/~hylee/ml/ml2026-course-data/harness.pdf",
+      "page": 17,
+      "sha256": "a62cd4b3b8e9c95c4213b8e39c598bf918b04f97b9120c72ad40eb4a4c123c2a"
+    },
+    {
+      "class_date": "2026-04-24",
+      "topic": "Self-Correction",
+      "video_id": "m3i2mk5hs8U",
+      "slides": "https://speech.ee.ntu.edu.tw/~hylee/ml/ml2026-course-data/Self-Correction.pdf",
+      "page": 42,
+      "sha256": "2611d674e1e924727bef8d847485c04466ced91b12d2cc348064653e777b2919"
+    },
+    {
+      "class_date": "2026-05-08",
+      "topic": "Self-Improving",
+      "video_id": "s06mSAGN4gM",
+      "slides": "https://speech.ee.ntu.edu.tw/~hylee/ml/ml2026-course-data/Self-Improving.pdf",
+      "page": 19,
+      "sha256": "0bf81bb4af728ed04c21e2811aa2f1cb0210c70d09d7c6ebb2acf3c3f77b4844"
+    },
+    {
+      "class_date": "2026-05-22",
+      "topic": "Self-Improving -2",
+      "video_id": "cQLKVzbwN7I",
+      "slides": "https://speech.ee.ntu.edu.tw/~hylee/ml/ml2026-course-data/self-evolving-agent.pdf",
+      "page": 20,
+      "sha256": "2e2f6114c8cd29edcbd00ca219e697ce6f6471f027857105238b6a590f862ed6"
+    }
+  ],
+  "paper": {
+    "url": "https://arxiv.org/abs/2504.01005v2",
+    "scope": "查閱第 2 版摘要，限作者對 self-consistency 與 GenRM 的比較，未獨立重現。"
+  },
+  "derived": "wiki/ml-2026.md"
+}

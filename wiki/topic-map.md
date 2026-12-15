@@ -3,7 +3,7 @@
 Heuristic topic clusters inferred mostly from video titles.
 
 ## [ML Fundamentals](./topics/ml-fundamentals.md)
-Count: `373`
+Count: `374`
 
 - `CbIPjrOj2Tc` [【生成式人工智慧與機器學習導論2025】第 10 講：語音語言模型發展史 (本課程前段內容為歷史回顧，2025 年的技術從 1:42:00 開始)](https://www.youtube.com/watch?v=CbIPjrOj2Tc)
 - `ccqCDD9LqCA` [【生成式人工智慧與機器學習導論2025】第 9 講：影像和聲音上的生成策略 — Diffusion/Flow-matching 系列和接龍 (Autoregressive) 這兩條世界線的交會](https://www.youtube.com/watch?v=ccqCDD9LqCA)
@@ -20,10 +20,10 @@ Count: `373`
 - `gkAyqoQkOSk` [【生成式AI時代下的機器學習(2025)】第十二講：語言模型如何學會說話 — 概述語音語言模型發展歷程](https://www.youtube.com/watch?v=gkAyqoQkOSk)
 - `jFUwoCkdqAo` [【生成式AI時代下的機器學習(2025)】第十一講：今天你想為 Foundation Model 裝備哪些 Task Vector？淺談神奇的 Model Merging 技術](https://www.youtube.com/watch?v=jFUwoCkdqAo)
 - `9HPsz7F0mJg` [【生成式AI時代下的機器學習(2025)】第十講：人工智慧的微創手術 — 淺談 Model Editing](https://www.youtube.com/watch?v=9HPsz7F0mJg)
-- ... and 358 more
+- ... and 359 more
 
 ## [Diffusion And Generation](./topics/diffusion-and-generation.md)
-Count: `82`
+Count: `81`
 
 - `fDQaadKysSA` [加快語言模型生成速度 (2/2)：KV Cache](https://www.youtube.com/watch?v=fDQaadKysSA)
 - `vXb2QYOUzl4` [加快語言模型生成速度 (1/2)：Flash Attention](https://www.youtube.com/watch?v=vXb2QYOUzl4)
@@ -40,11 +40,13 @@ Count: `82`
 - `VuQUF1VVX40` [【生成式人工智慧與機器學習導論2025】第０講：開場與課程簡介](https://www.youtube.com/watch?v=VuQUF1VVX40)
 - `gkAyqoQkOSk` [【生成式AI時代下的機器學習(2025)】第十二講：語言模型如何學會說話 — 概述語音語言模型發展歷程](https://www.youtube.com/watch?v=gkAyqoQkOSk)
 - `jFUwoCkdqAo` [【生成式AI時代下的機器學習(2025)】第十一講：今天你想為 Foundation Model 裝備哪些 Task Vector？淺談神奇的 Model Merging 技術](https://www.youtube.com/watch?v=jFUwoCkdqAo)
-- ... and 67 more
+- ... and 66 more
 
 ## [LLMs And Transformers](./topics/llm-and-transformers.md)
-Count: `46`
+Count: `48`
 
+- `m3i2mk5hs8U` [AI 能自我修正嗎？從 decoding、workflow 到 reasoning 的技術發展整理](https://www.youtube.com/watch?v=m3i2mk5hs8U)
+- `R6fZR_9kmIw` [Harness Engineering：有時候語言模型不是不夠聰明，只是沒有人類好好引導](https://www.youtube.com/watch?v=R6fZR_9kmIw)
 - `Ll-wk8x3G_g` [如何讓 Transformer 知道輸入 Token 的順序？Absolute、Relative、RoPE、到沒有 Positional Embedding](https://www.youtube.com/watch?v=Ll-wk8x3G_g)
 - `fDQaadKysSA` [加快語言模型生成速度 (2/2)：KV Cache](https://www.youtube.com/watch?v=fDQaadKysSA)
 - `vXb2QYOUzl4` [加快語言模型生成速度 (1/2)：Flash Attention](https://www.youtube.com/watch?v=vXb2QYOUzl4)
@@ -58,9 +60,7 @@ Count: `46`
 - `mpuRca2UZtI` [【生成式AI時代下的機器學習(2025)】助教課：利用多張GPU訓練大型語言模型—從零開始介紹DeepSpeed、Liger Kernel、Flash Attention及Quantization](https://www.youtube.com/watch?v=mpuRca2UZtI)
 - `Ozos6M1JtIE` [【生成式AI時代下的機器學習(2025)】第五講：大型語言模型訓練方法「預訓練–對齊」(Pretrain-Alignment) 的強大與極限](https://www.youtube.com/watch?v=Ozos6M1JtIE)
 - `gjsdVi90yQo` [【生成式AI時代下的機器學習(2025)】第四講：Transformer 的時代要結束了嗎？介紹 Transformer 的競爭者們](https://www.youtube.com/watch?v=gjsdVi90yQo)
-- `Xnil63UDW2o` [【生成式AI時代下的機器學習(2025)】第三講：AI 的腦科學 — 語言模型內部運作機制剖析 (解析單一神經元到整群神經元的運作機制、如何讓語言模型說出自己的內心世界)](https://www.youtube.com/watch?v=Xnil63UDW2o)
-- `MAbGgsWKrg8` [【生成式AI導論 2024】第16講：可以加速所有語言模型生成速度的神奇外掛 — Speculative Decoding](https://www.youtube.com/watch?v=MAbGgsWKrg8)
-- ... and 31 more
+- ... and 33 more
 
 ## [Speech And Audio](./topics/speech-and-audio.md)
 Count: `43`
@@ -83,8 +83,12 @@ Count: `43`
 - ... and 28 more
 
 ## [Agents And Context Engineering](./topics/agents-and-context.md)
-Count: `8`
+Count: `12`
 
+- `cQLKVzbwN7I` [AI 要跨越盧比孔河了嗎？自我成長的 AI 離我們多遠 (下集)](https://www.youtube.com/watch?v=cQLKVzbwN7I)
+- `s06mSAGN4gM` [AI 要跨越盧比孔河了嗎？自我成長的 AI 離我們多遠 (上集)](https://www.youtube.com/watch?v=s06mSAGN4gM)
+- `m3i2mk5hs8U` [AI 能自我修正嗎？從 decoding、workflow 到 reasoning 的技術發展整理](https://www.youtube.com/watch?v=m3i2mk5hs8U)
+- `R6fZR_9kmIw` [Harness Engineering：有時候語言模型不是不夠聰明，只是沒有人類好好引導](https://www.youtube.com/watch?v=R6fZR_9kmIw)
 - `VqB8zMujdjM` [AI Agent (3/3): AI Agent 對於工作帶來的衝擊 - 以學術研究為例](https://www.youtube.com/watch?v=VqB8zMujdjM)
 - `mmPmNezjCi0` [AI Agent (2/3): AI Agent 之間可以有什麼樣的互動](https://www.youtube.com/watch?v=mmPmNezjCi0)
 - `urwDLyNa9FU` [AI Agent (1/3)：核心技術 Context Engineering 基本概念解說](https://www.youtube.com/watch?v=urwDLyNa9FU)

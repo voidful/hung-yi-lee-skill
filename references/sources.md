@@ -1,5 +1,12 @@
 # 來源記錄
 
+## 2026-12-15 核對
+
+- [頻道影片](https://www.youtube.com/channel/UC2ggjtuuWvxrHHHiaDH1dlQ/videos)以 `zh-TW` 讀取標題，按影片 ID 比對 4 月快照。原 478 支均保留，新增 4 支，另補 14 份舊片字幕。現有 45 份逐字稿，抓取狀態見[涵蓋範圍](../wiki/coverage.md)。同步日僅表示何時查詢頻道。
+- [臺大 2026 春季機器學習課表](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php)列出四堂新課的投影片與錄影。[課程導讀](../wiki/ml-2026.md)附字幕時間和投影片頁碼，[核對記錄](../raw/references/2026-12-15-ml-2026.json)保存檔案雜湊。
+- [近期研究選讀](work.md#近期研究選讀)整理兩篇 EMNLP 2026 論文與兩篇 11 月預印本。見[論文版本與實驗條件](../raw/references/2026-12-15-research.json)。
+- [OpenAI 模型目錄](https://developers.openai.com/api/docs/models)與[GPT-6.3 遷移指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra)用於[模型設定](gpt6.md)。另見[模型文件存取記錄](../raw/references/2026-12-15-model-guidance.json)。此處的模型選擇屬於倉庫維護決定。
+
 ## 演講〈Tips for Academic Talks〉：2026-11-02
 
 - 使用者於 2026-11-02 提供 `presentation (v10).pptx`（46 頁）與錄影 `Unknown.mp4`（30 分 31 秒，1280×720，英文）。講題 "My road of becoming an ML YouTuber: Tips for Academic Talks"，講者自述場合為 New In ML workshop；投影片備註提到這是他第二次參加 NeurIPS，年份未另行查證。
@@ -9,7 +16,7 @@
 ## GPT-6 Astra 工作流程修訂：2026-09-07
 
 - [Eric Provencher：Rethinking skills and prompts for GPT-6 Astra](https://x.com/pvncher/status/2095991462416490862)，發布於 2026-09-04，於 2026-09-07 讀取原文。用於精簡入口描述、按需載入參考資料，以及移除僵硬的教學流程。
-- [OpenAI：Using GPT-6 Astra](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra)，於 2026-09-07 讀取。用於 [GPT-6 使用說明](gpt6.md)中的模型 ID 與遷移注意事項。
+- [OpenAI：Using GPT-6 Astra](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra)，於 2026-09-07 讀取，供當時的模型設定與遷移說明使用。
 - [來源存取記錄](../raw/references/2026-09-07-gpt6-guidance.json)。這些是工作流程參考，不是課程來源，也不證明早期產物使用了 GPT-6。
 
 本 skill 於 2026-04-08 初次整理，並於同日升級為知識庫工作流程。

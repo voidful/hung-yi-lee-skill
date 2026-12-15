@@ -1,36 +1,26 @@
 
-# Hung-Yi Lee AI Knowledge Base
+# 李宏毅 AI 課程知識庫
 
-This wiki follows a Karpathy-style pattern:
+## 資料快照
 
-- `raw/` stores source data such as channel metadata and cached transcripts.
-- `wiki/` stores compiled markdown indexes and maps.
-- `AGENTS.md` is the schema that tells the LLM how to maintain the wiki.
-- `scripts/hungyi_kb.py` updates and queries the knowledge base.
+- 頻道索引更新時間 `2026-12-15T17:54:55+00:00`
+- 公開影片 `482` 支
+- 快取逐字稿 `45` 份，共 `85069` 個字幕片段
 
-## Current Snapshot
+## 查課程與研究
 
-- Metadata sync time: `2026-04-08T08:43:38+00:00`
-- Public video count: `478`
-- Cached transcript files: `27`
-- Cached transcript segments: `58457`
+- [主題地圖](./topic-map.md) · [查詢指南](./query-playbook.md) · [影片與系列](./video-catalog.md)
+- [2026 春季機器學習](./ml-2026.md) - Harness Engineering、自我修正與自我成長的逐字稿和投影片
+- [近期研究選讀](../references/work.md#近期研究選讀) - 搜尋決策、全雙工語音、語音檢索與音訊模型後訓練
+- [教學語料](./teaching-style.md) · [字幕涵蓋範圍](./coverage.md) · [維護記錄](./log.md)
 
-## Read This First
-
-- [video-catalog.md](./video-catalog.md) - video and series catalog
-- [topic-map.md](./topic-map.md) - concept clusters inferred from the corpus
-- [teaching-style.md](./teaching-style.md) - distilled lecture patterns
-- [coverage.md](./coverage.md) - transcript coverage and fetch status
-- [query-playbook.md](./query-playbook.md) - how to answer against the wiki
-- [log.md](./log.md) - chronological maintenance log
-
-## Filed Query Notes
+## 已歸檔的問答筆記
 
 - [queries/什麼是-context-engineering.md](./queries/什麼是-context-engineering.md)
 - [queries/什麼是-transformer-attention.md](./queries/什麼是-transformer-attention.md)
 
 
-## Quick Commands
+## 常用指令
 
 ```bash
 python3 scripts/hungyi_kb.py sync-metadata
@@ -43,14 +33,10 @@ python3 scripts/hungyi_kb.py graph query "attention mechanism"
 python3 scripts/hungyi_kb.py lint
 ```
 
-## Knowledge Graph (`916` nodes, `3664` edges)
+## 知識圖譜（`980` 個節點、`4885` 條邊）
 
-- [GRAPH_REPORT.md](./graph/GRAPH_REPORT.md) — god nodes, surprising connections, suggested questions
-- [graph.html](./graph/graph.html) — interactive visualization (open in browser)
-- Graph JSON: `wiki/graph/graph.json` (query with `python3 scripts/hungyi_kb.py graph query "<question>"`)
+- [圖譜報告](./graph/GRAPH_REPORT.md) · [互動圖譜](./graph/graph.html) · [圖譜資料](./graph/graph.json)
 
-## Notes
+## 使用範圍
 
-- Answers should prefer transcript-grounded evidence whenever possible.
-- If a transcript is missing, the skill should fall back to topic pages, metadata, and the curated references.
-- This wiki is intentionally markdown-first so an LLM can maintain it incrementally.
+標題與圖譜可定位課程。引用講者說法請核對 `raw/youtube/transcripts/` 的影片與時間。其他來源見[來源記錄](../references/sources.md)，維護方式見 [AGENTS.md](../AGENTS.md)。

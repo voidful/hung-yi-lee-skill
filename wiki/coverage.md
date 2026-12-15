@@ -1,27 +1,26 @@
-# Coverage
+# 字幕涵蓋範圍
 
-Transcript cache coverage across the indexed channel.
+- 頻道影片 `482` 支
+- 快取逐字稿 `45` 份，共 `85069` 個字幕片段
 
-- Indexed videos: `478`
-- Cached transcripts: `27`
-- Total transcript segments: `58457`
+## 抓取狀態
 
-## Transcript Status Breakdown
+每支影片採用索引中最後一次同步的狀態。`missing` 表示該次未取得偏好語言字幕，`error` 表示抓取失敗，`unattempted` 表示尚無同步記錄。
 
-- `error`: 31
-- `fetched`: 27
+- `unattempted`: 398
+- `fetched`: 45
 - `missing`: 22
+- `error`: 17
 
-## Series With The Most Remaining Uncached Videos
+## 尚未快取影片數最多的系列
 
-- `Standalone Talks`: 146
+- `Standalone Talks`: 145
 - `機器學習2021`: 40
 - `生成式AI`: 25
-- `生成式AI導論 2024`: 19
+- `生成式AI導論 2024`: 10
 - `機器學習 2022`: 8
 - `生成式AI 2023`: 5
 - `機器學習2022`: 5
-- `生成式AI時代下的機器學習(2025)`: 4
 - `Meta Learning`: 4
 - `機器學習2023`: 2
 - `SUPERB`: 2
@@ -34,3 +33,4 @@ Transcript cache coverage across the indexed channel.
 - `Future Directions in Neural Speech Communication Codecs`: 1
 - `NeuralAudioCodecs`: 1
 - `VoiceCraft`: 1
+- `Challenges in Developing Universal Audio Foundation Model`: 1

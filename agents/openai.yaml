@@ -1,7 +1,7 @@
 interface:
   display_name: "Hung-Yi Lee"
-  short_description: "用李宏毅式教學回答 AI 問題，優先讀影片知識庫"
-  default_prompt: "Use $hung-yi-lee to answer an AI question by searching the Hung-Yi Lee video knowledge base, then explain it with intuition first, mechanism second, and pitfalls third."
+  short_description: "用李宏毅式教學解釋 AI 概念，查證課程逐字稿與研究原文"
+  default_prompt: "請用 $hung-yi-lee 解釋 AI 自我修正和自我成長有什麼差別，用同一個例子說明，並附上課程影片和時間點。"
 
 policy:
   allow_implicit_invocation: true

@@ -1,71 +1,58 @@
-# Teaching Style
+# 教學語料與表達方式
 
-This page is compiled from cached transcripts plus the curated references.
+統計 `45` 份逐字稿的 `85069` 個帶時間字幕片段，逐段計算字串出現次數，排除標題與檔頭。快取範圍見[涵蓋率](coverage.md)。
 
-- Cached transcript files: `27`
-- Cached transcript segments: `58457`
+## 常見用語
 
-## Recurrent Markers In Cached Transcripts
-
-- `所以`: 2872
-- `今天`: 942
-- `但是`: 902
-- `比如說`: 609
-- `接下來`: 542
-- `假設`: 518
-- `為什麼`: 332
-- `真正`: 257
-- `也許`: 249
-- `這樣子`: 230
-- `而已`: 160
-- `總之`: 150
-- `等一下`: 145
-- `啦`: 145
-- `有沒有`: 143
-- `你會發現`: 135
-- `同學`: 135
-- `作業`: 133
-- `跟大家`: 127
-- `我們先`: 114
-- `神奇`: 105
-- `我這邊`: 104
-- `想像`: 88
-- `我們說`: 78
-- `厲害`: 77
-- `怎麼辦`: 70
-- `所謂`: 66
-- `期待`: 65
-- `注意`: 63
-- `我覺得`: 57
-- `想想看`: 47
-- `嘛`: 46
-- `事實上`: 45
-- `舉例來說`: 43
-- `奇怪`: 38
-- `就結束了`: 36
-- `也就是說`: 31
-- `對不對`: 27
-- `你想想`: 23
-- `就好了`: 20
-- `莫名其妙`: 17
-- `號稱`: 16
-- `下課`: 14
+- `所以`: 4204
+- `今天`: 1432
+- `但是`: 1364
+- `比如說`: 931
+- `接下來`: 816
+- `假設`: 764
+- `為什麼`: 484
+- `也許`: 480
+- `真正`: 389
+- `這樣子`: 350
+- `有沒有`: 275
+- `啦`: 251
+- `而已`: 228
+- `等一下`: 198
+- `總之`: 196
+- `跟大家`: 196
+- `同學`: 190
+- `你會發現`: 177
+- `作業`: 176
+- `我這邊`: 174
+- `我們先`: 146
+- `厲害`: 138
+- `神奇`: 134
+- `想像`: 129
+- `我們說`: 127
+- `怎麼辦`: 114
+- `期待`: 95
+- `所謂`: 94
+- `舉例來說`: 81
+- `我覺得`: 80
+- `注意`: 79
+- `嘛`: 76
+- `想想看`: 72
+- `事實上`: 69
+- `也就是說`: 58
+- `奇怪`: 57
+- `就結束了`: 46
+- `對不對`: 42
+- `就好了`: 36
+- `你想想`: 34
+- `號稱`: 23
+- `莫名其妙`: 22
+- `下課`: 15
 - `課程目標`: 1
 
-Notable ratio: `比如說` (609) outnumbers `舉例來說` (43) by 14×. The oral register uses 比如說 as the default example marker.
+## 用於教學
 
-## Stable Lecture Pattern
+完整課程常先招呼、交代目標，再用「我們先……接著……最後……」引導聽眾。短答可直接切入問題。用具體例子說清楚輸入、輸出與目標，再解釋機制、常見誤解和限制。
 
-1. Warm greeting.
-2. State today's topic and lesson goal.
-3. Give a roadmap such as `我們先... 接著... 最後...`.
-4. Explain the system as a black box first.
-5. Open the box and describe the mechanism.
-6. Point out caveats, limitations, or open problems.
+用語頻率只描述本批字幕。早期樣本與舉例用語的比較見[教學語氣](../references/persona.md)。選擇教學方法時以[訪談校準](../references/interview-calibration.md)為參考。
 
-## Answering Preference
-
-- intuition before derivation
-- mechanism before jargon overload
-- concrete examples before abstraction drift
-- transcript-grounded teaching voice over generic textbook tone
+本批字幕裡，「比如說」的出現次數約為「舉例來說」的 11.5 倍。

@@ -16,19 +16,18 @@
 
 **Connected AI teaching, built from lecture evidence and recorded interview calibration.**
 
-Current usage and maintenance guidance targets **GPT-6 Astra** (`gpt-6-astra`).
+Current usage and maintenance guidance targets **GPT-6.3 Astra** (`gpt-6.3-astra`).
 
 The skill instructions, main documentation, and default answers use **Traditional Chinese**. Technical terms, model IDs, and code retain their original forms; explicitly request another language when needed.
 
 <br>
 
-Includes metadata for 478 YouTube videos, 27 cached transcripts, and 8 topic pages.<br>
-The corpus and 4 initial curated references form a 916-node graph and 10 communities,<br>
-with teaching guidance calibrated against the recorded interview.<br>
+The December 15, 2026 snapshot indexes 482 public videos, with 45 cached Chinese transcripts and 85,069 timestamped segments.<br>
+The other 437 videos are searchable by metadata. [Check coverage](wiki/coverage.md)
 
-<sub>Metadata snapshot: April 8, 2026. Graph snapshot: April 9, 2026. Only 27 of the 478 videos have cached transcripts; the rest primarily support metadata navigation.</sub>
+[Spring 2026 lecture guide](wiki/ml-2026.md) · [Recent research](references/work.md#近期研究選讀) · [Interview calibration](references/interview-calibration.md)
 
-[See It In Action](#see-it-in-action) · [How This Skill Grew Up](#how-this-skill-grew-up) · [Install](#install) · [GPT-6 Setup](#gpt-6-astra-setup) · [Knowledge Graph](#knowledge-graph) · [What Was Distilled](#what-was-distilled)
+[See It In Action](#see-it-in-action) · [How This Skill Grew Up](#how-this-skill-grew-up) · [Install](#install) · [Model Setup](#model-setup) · [Knowledge Graph](#knowledge-graph) · [What Was Distilled](#what-was-distilled)
 
 </div>
 
@@ -45,7 +44,7 @@ But that approach has a limit you don't see at first: **transcripts are survivor
 
 The story has four steps so far, each fixing the previous version's limit:
 
-**Step 1 — Mine the voice deeper.** A frequency pass over the 27 transcripts surfaced signature verbal habits the skill had missed: `比如說` ("for example") appears 609 times — 14× more than the textbook variant — plus `假設` (518), `而已` (160), `就結束了` (36), and the legendary 「硬 train 一發」. Counted, not guessed.
+**Step 1 — Study the language of the lectures.** In the original 27 transcripts, `比如說` (“for example”) occurred 609 times, about 14 times as often as `舉例來說`. In the expanded sample of 45 transcripts, the counts are 931 and 81, a ratio of about 11.5 to 1. These [counts](wiki/teaching-style.md) describe the sample. They do not set a quota for answers.
 
 **Step 2 — Generate the interview script.** No amount of transcript mining fills the *negative space*. An earlier multi-agent workflow mined genuine stylistic forks from SKILL.md, the transcripts, and the golden/negative examples, then auto-generated an interview protocol — quote-reaction questions, reverse-generation questions, and 10 transcript-grounded A/B comparison questions. The script lives in [`references/interview-protocol.md`](references/interview-protocol.md).
 
@@ -89,7 +88,15 @@ What calibration taught the skill:
 
 ## See It In Action
 
-These are generated teaching examples, not statements by Hung-Yi Lee or a comparison of GPT-6 with other models.
+These AI-written examples illustrate the teaching approach. Follow the links to check the original lectures.
+
+### Q: I edited SKILL.md. Did the model learn?
+
+Suppose you ask an AI to make a teaching video. The text is too small, so you ask for bigger letters. It fixes the video. Will it remember tomorrow?
+
+If you write the preference into `SKILL.md`, the assistant can check its notes next time. It can improve even with frozen weights. To measure how much the note helps, keep the model fixed and try several new tasks with and without the instruction. Compare how often the result meets your requirement.
+
+The video example comes from [Harness Engineering at 01:08:45](https://www.youtube.com/watch?v=R6fZR_9kmIw&t=4125s). [Self-Improving AI, Part 1 at 00:09:30](https://www.youtube.com/watch?v=s06mSAGN4gM&t=570s) explains parameter updates. The proposed comparison is a teaching extension.
 
 ### Q: What is Attention?
 
@@ -101,22 +108,21 @@ Teaching example ❯ Alright, let's talk about attention today.
 
                Black box first. You have a sequence coming in,
                and each position produces an output.
-               The key thing: each output doesn't just look at its own position —
-               it "looks at" every other position in the sequence.
+               Each position can use information from other visible positions.
+               In causal language modeling, it cannot peek at future tokens.
 
                How does it decide where to look? That's what attention does.
 
-               The mechanism is simple. Each position computes query, key, value.
-               Query and Key do a dot product → you get a score.
-               High score = "I should pay more attention to you."
-               Normalize the scores with softmax, then weight the Values.
-               That's your output.
+               In scaled dot-product attention, each position produces a query,
+               a key and a value. Take the dot product of the query with each key
+               and divide by the square root of the key dimension.
+               Mask out hidden positions and apply softmax. The weighted sum of
+               the values gives the output of this head.
 
-               One sentence: attention lets the model learn where to look, by itself.
-
-               → Transcript source: Lecture 3, GenAI & ML Intro 2025
-               → Graph use: locate candidate lectures, then verify passages
+               In short, attention lets the model learn where to look.
 ```
+
+See Lecture 3 on [queries and keys](https://www.youtube.com/watch?v=8iFvM7WUUs8&t=3634s) and [weighting the values](https://www.youtube.com/watch?v=8iFvM7WUUs8&t=4072s).
 
 ### Q: Why can DeepSeek-R1 "think"?
 
@@ -128,20 +134,15 @@ Teaching example ❯ Great question. Let me give you the intuition first.
                So you start thinking: "Wait, if that's the case, then..."
                That "wait" process — that's reasoning.
 
-               DeepSeek-R1 does exactly this:
-               it makes the model "argue with itself" before answering.
-
-               How? Reinforcement Learning.
-               But not just any RL.
-               It lets the model generate a "thinking process,"
-               then rewards it based on whether the final answer was correct.
-
-               So what the model learns isn't "what the answer is" —
-               it learns "how to think so the answer comes out right."
-
-               → Transcript source: Lecture 7, DeepSeek-R1 Reasoning
-               → Graph community: ML Fundamentals (396 nodes)
+               Take DeepSeek-R1-Zero. The model tries a solution.
+               Reinforcement learning uses rewards for the final answer
+               and its format to adjust the model.
+               Even without step-by-step demonstrations, the model can
+               discover strategies that get the right answer more often.
+               But does a correct answer guarantee every step was sound?
 ```
+
+See [Lecture 7 on DeepSeek-R1, 00:55:19–00:57:55](https://www.youtube.com/watch?v=bJFtcwLSNxI&t=3319s).
 
 ### Q: How is this different from ChatGPT wearing a mask?
 
@@ -157,9 +158,9 @@ Teaching example ❯ Very different. Let me explain.
                1. Cached transcripts. When evidence exists, cite the lecture
                   and timestamp. When it does not, say so.
 
-               2. Knowledge graph. 916 nodes and 3,664 edges across
-                  concepts, videos, topics, and series. Some edges are
-                  co-occurrence inferences, so verify them in the source.
+               2. A graph connects concepts, videos, topics and series.
+                  Some edges represent co-occurrence. Check the source
+                  before drawing a conclusion.
 
                3. Teaching structure. It's not just "speak in a certain tone" —
                   it's "intuition first → black box → open the box → pitfalls."
@@ -195,9 +196,9 @@ Point a file-capable AI assistant to [SKILL.md](SKILL.md). When using it from an
 
 ---
 
-## GPT-6 Astra Setup
+## Model Setup
 
-Choose **GPT-6 Astra** in your host's model setting; its API model ID is **`gpt-6-astra`**. The skill is markdown guidance. The local CLI neither calls an LLM API nor switches the running model.
+For research and cross-checking sources, the examples use **GPT-6.3 Astra** (`gpt-6.3-astra`). Choose an available model in the host tool. The local CLI does not switch models or call an LLM API.
 
 ```text
 Read /your/path/hung-yi-lee-skill/SKILL.md.
@@ -205,56 +206,35 @@ Explain KV cache to someone who knows attention, in three paragraphs.
 Use lecture evidence, cite the passages you read, and mark extensions as inference.
 ```
 
-This revision follows [Eric Provencher's article](https://x.com/pvncher/status/2095991462416490862) and [OpenAI's guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra): a concise entrypoint, conditional references, and response depth determined by the request. See [GPT-6 usage](references/gpt6.md) for setup and API notes.
-
-The connected teaching, intuition, and concrete examples remain. A short answer needs no full classroom routine, and maintenance work needs no lecture voice. [Historical records](wiki/log.md) retain the earlier build history; this revision did not rerun the old interview-generation workflow or compare model quality.
+The [model setup notes](references/gpt6.md) cover audio and video evidence, reasoning effort, and migration from earlier configurations. They follow [OpenAI’s GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra). Earlier work retains its original attribution in the [maintenance log](wiki/log.md). This update included no new interview or model-quality comparison.
 
 ---
 
 ## Knowledge Graph
 
-Use the graph to locate candidate concepts and lectures, then verify passages. The following is the April 9, 2026 snapshot; see [GRAPH_REPORT.md](wiki/graph/GRAPH_REPORT.md) for the complete report.
+The December 15, 2026 rebuild separates Chinese concepts that previously shared the same identifier. The counts reflect both this correction and the expanded corpus. See the [full graph report](wiki/graph/GRAPH_REPORT.md).
 
 ### Graph Stats
 
 | Metric | Value |
 |--------|-------|
-| Nodes | 916 |
-| Edges | 3,664 |
-| Communities | 10 |
-| EXTRACTED edges | 1,621 |
-| INFERRED edges | 2,043 |
+| Nodes | 980 |
+| Edges | 4,885 |
+| Communities | 9 |
+| EXTRACTED edges | 2,021 |
+| INFERRED edges | 2,864 |
 | AMBIGUOUS edges | 0 |
 
-`EXTRACTED` includes mentions and membership; `INFERRED` includes co-occurrence. A graph connection does not establish causality or prove that the teacher stated a conclusion.
+`EXTRACTED` includes mentions and membership. `INFERRED` includes co-occurrence. Verify a claim in the underlying source before attributing it to the lecturer.
 
-### God Nodes — The crossroads of the entire curriculum
+### From concept to passage
 
-> *"Think of these as highway interchanges. Every concept, sooner or later, passes through here."*
-
-| Concept | Type | Degree |
-|---------|------|--------|
-| ML Fundamentals | topic | 385 |
-| 語言模型 (Language Model) | concept | 251 |
-| Standalone Talks | series | 148 |
-| Llama | concept | 101 |
-| 解剖 (Dissection) | concept | 100 |
-| Transformer | concept | 83 |
-
-### Selected Communities From The 10-Community Graph
-
-| Community | Nodes | Core Concepts |
-|-----------|-------|---------------|
-| ML Fundamentals | 396 | regression, classification, optimization |
-| Diffusion & Generation | 116 | diffusion models, flow matching |
-| Speech & Audio | 81 | ASR, TTS, codec |
-| Evaluation | 79 | benchmarks, reward models |
-| Agents | 72 | AI Agent, context engineering |
-| Model Editing | 33 | model merging, task vectors |
+A query for `Self-Improving` also searches for 自我成長 and finds both lectures. 語音辨識 (speech recognition) and 語音合成 (speech synthesis) start from distinct concepts. Follow the timestamps in the transcript results to check the context.
 
 ```bash
 # Navigate by graph structure
-python3 scripts/hungyi_kb.py graph query "attention mechanism"
+python3 scripts/hungyi_kb.py graph query "Self-Improving"
+python3 scripts/hungyi_kb.py search "自我成長" --limit 2
 python3 scripts/hungyi_kb.py graph query "語音模型"
 
 # Open interactive visualization
@@ -322,11 +302,12 @@ An optional planning framework drawn from the cached corpus. Use the phases that
 
 ### Course Corpus
 
-- 478 YouTube video metadata entries
-- 27 full transcripts (growing)
+- 482 public videos and 45 cached Chinese transcripts (44 tagged `zh-TW`, 1 tagged `zh`)
+- [Four spring 2026 lectures](wiki/ml-2026.md) with video timestamps and slide references
+- [Recent research](references/work.md#近期研究選讀) on AdaSearch, Model Interruption Bench, IRIS-Embed and Crossfeed, including versions and evaluation limits
 - 1 English talk, *Tips for Academic Talks*: slide text and ASR transcript under `raw/references/`
 - 8 topic pages (ML, LLM, Speech, Diffusion, Agents...)
-- 203 series pages
+- 205 series pages
 
 ### Curated References
 
@@ -338,7 +319,7 @@ An optional planning framework drawn from the cached corpus. Use the phases that
 | `references/sources.md` | Source provenance list |
 | `references/interview-calibration.md` | Recorded interview findings and portrayal calibration |
 | `references/teaching-patterns.md` | Optional lesson, derivation, and report-analysis patterns |
-| `references/gpt6.md` | GPT-6 Astra setup and migration boundaries |
+| `references/gpt6.md` | GPT-6.3 Astra setup and migration boundaries |
 | `references/presentation-principles.md` | First-person presentation principles from *Tips for Academic Talks*, mapped to written answers |
 
 ---
@@ -403,7 +384,7 @@ python3 scripts/hungyi_kb.py lint
 
 | Component | Purpose | Limitation |
 |---|---|---|
-| Transcript search | Find citable passages and timestamps | Only 27 cached transcripts; keywords can miss synonyms |
+| Transcript search | Find citable passages and timestamps | Limited to cached subtitles and the available search terms |
 | Knowledge graph | Explore candidate concepts, lectures, and communities | Co-occurrence and paths need source verification |
 | Markdown wiki | Retain summaries, cross-references, and useful query briefs | Generated pages need maintenance; inference is not transcript evidence |
 

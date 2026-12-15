@@ -16,20 +16,18 @@
 
 **用逐字稿、知識圖譜與訪談校準，建立有脈絡的 AI 教學。**
 
-目前以 **GPT-6 Astra**（`gpt-6-astra`）作為使用與維護說明的目標模型。
+模型設定範例已更新為 **GPT-6.3 Astra**（`gpt-6.3-astra`）。
 
 主要文件與預設回答使用**繁體中文**；保留必要的英文技術詞、模型 ID 與程式碼，並可依使用者明確要求改用其他語言。
 
 <br>
 
-收錄 478 支 YouTube 影片 metadata、27 份快取逐字稿、8 個主題頁面，<br>
-以課程語料與初始 4 份精選參考資料，<br>
-建立 916 節點知識圖譜、10 個概念社群與教學語感參考。<br>
-**並保留與老師本人訪談後記錄的風格校準。**
+2026-12-15 同步 482 支公開影片的資料，快取 45 份中文逐字稿，共 85,069 個字幕片段。<br>
+其餘 437 支可用標題和系列導覽。[查看字幕涵蓋範圍](wiki/coverage.md)
 
-<sub>語料 metadata 快照：2026-04-08；圖譜快照：2026-04-09。478 支影片中有 27 份逐字稿，其餘主要提供 metadata 導航。</sub>
+[2026 春季課程導讀](wiki/ml-2026.md) · [近期研究選讀](references/work.md#近期研究選讀) · [訪談校準](references/interview-calibration.md)
 
-[看效果](#效果示例) · [這個 skill 是怎麼長出來的](#這個-skill-是怎麼長出來的) · [安裝](#安裝) · [GPT-6 設定](#gpt-6-astra-設定) · [知識圖譜](#知識圖譜) · [蒸餾了什麼](#蒸餾了什麼)
+[看效果](#效果示例) · [這個 skill 是怎麼長出來的](#這個-skill-是怎麼長出來的) · [安裝](#安裝) · [模型設定](#模型設定) · [知識圖譜](#知識圖譜) · [蒸餾了什麼](#蒸餾了什麼)
 
 </div>
 
@@ -63,7 +61,7 @@
 故事目前有四步，每一步都是在補上一版的極限：
 
 **第一步 — 從逐字稿把語感挖深。**
-對 27 份逐字稿做頻率探勘，挖出原本 skill 沒收錄的招牌語癖：`比如說` 出現 609 次（是「舉例來說」的 14 倍）、`假設` 518 次、`而已` 160 次、`就結束了` 36 次……還有那句招牌的「硬 train 一發」。這些不是憑印象加的，是數出來的。
+最初的 27 份逐字稿中，「比如說」出現 609 次，約是「舉例來說」的 14 倍。擴充到 45 份後，兩者分別出現 931 和 81 次，約相差 11.5 倍。這些[用語統計](wiki/teaching-style.md)描述快取樣本，不能用來規定每篇回答要說幾次。
 
 **第二步 — 把語料整理成訪談稿。**
 逐字稿挖再深，也補不了「負空間」。先前的多 agent workflow，從 SKILL.md、逐字稿、golden/negative 範例裡挖出真正的「風格岔路」，自動生成一份訪談腳本 —— 包含引句反應題、反向生成題，還有 10 道扎根在真實語料上的 A/B 對比題。腳本在 [`references/interview-protocol.md`](references/interview-protocol.md)。
@@ -91,7 +89,15 @@
 
 ## 效果示例
 
-以下是教學風格示例，不是老師本人的發言，也不是 GPT-6 與其他模型的比較實驗。
+以下示例由 AI 撰寫，供展示教學方式。講者原意請查連結中的段落。
+
+### 問：我改了 SKILL.md，模型就學會了嗎？
+
+假設你請 AI 做一段教學影片，第一版的字太小。你提醒它，它把字放大。這次改對了，明天做另一支影片，還記得嗎？
+
+如果你把字級偏好寫進 `SKILL.md`，它下次可以翻筆記。即使模型參數完全沒動，結果也可能更好。想知道筆記幫了多少，可以固定模型，換幾個新題目，分別讓它讀到和讀不到這條規則，比較符合要求的比例。
+
+影片例子見 [Harness Engineering 01:08:45](https://www.youtube.com/watch?v=R6fZR_9kmIw&t=4125s)，參數更新見[自我成長的 AI（上）00:09:30](https://www.youtube.com/watch?v=s06mSAGN4gM&t=570s)。對照實驗是教學延伸。
 
 ### 問：什麼是 Attention？
 
@@ -103,21 +109,22 @@
 
             先講 black box。你有一個 sequence 進來，
             每個位置都產生一個 output。
-            重點是：每個 output 不是只看自己那個位置，
-            它會「看」整個 sequence 的其他位置。
+            每個位置可以從其他可見的位置取得資訊。
+            如果是生成下一個 token，就不能偷看未來的答案。
             
             那它怎麼決定要看哪裡？這就是 attention 在做的事。
 
             機制很簡單。每個位置算出 query、key、value。
-            Query 跟 Key 做 dot product，得到一個分數。
+            以常見的 scaled dot-product attention 為例，
+            Query 跟 Key 做 dot product，再除以 Key 維度的平方根。
             分數高的，就代表「我應該多注意你」。
-            把分數經過 softmax 正規化，再加權 Value，就是 output。
+            遮住不可見的位置，做 softmax，再加權加總 Value，
+            就得到這個 head 的 output。
 
             一句話：attention 就是「讓模型自己學會該看哪裡」。
-            
-            → 逐字稿來源：【生成式人工智慧與機器學習導論2025】第3講
-            → 圖譜用途：定位候選課程，再回逐字稿查證
 ```
+
+課程依據見[第 3 講〈解剖大型語言模型〉的 Query 與 Key](https://www.youtube.com/watch?v=8iFvM7WUUs8&t=3634s)和 [Value 加權](https://www.youtube.com/watch?v=8iFvM7WUUs8&t=4072s)。
 
 ### 問：為什麼 DeepSeek-R1 會「思考」？
 
@@ -129,20 +136,14 @@
             然後你會開始想：「等一下，如果是這樣的話…」
             這個「等一下」的過程，就是 reasoning。
 
-            DeepSeek-R1 做的事情就是：
-            讓模型在回答之前，先跟自己「吵一架」。
-
-            怎麼做到？Reinforcement Learning。
-            但不是隨便的 RL 喔。
-            它讓模型自己產生一段「思考過程」，
-            然後用結果的對錯來給 reward。
-
-            所以模型學會的不是「答案是什麼」，
-            而是「怎麼想才會對」。
-
-            → 逐字稿來源：第七講 DeepSeek-R1 深度思考
-            → 圖譜社群：ML Fundamentals (396 nodes)
+            以 DeepSeek-R1-Zero 為例，訓練時可以讓模型自己試，
+            用最後的答案和格式給 reward，再透過強化學習調整模型。
+            這樣一來，就算沒有逐步示範解法，
+            模型也有機會找出更常答對的做法。
+            不過，拿到正確答案，能保證中間每一步都對嗎？
 ```
+
+課程依據見[第七講〈DeepSeek-R1 深度思考〉00:55:19–00:57:55](https://www.youtube.com/watch?v=bJFtcwLSNxI&t=3319s)。
 
 ### 問：這跟 ChatGPT 套個面具有什麼不同？
 
@@ -158,8 +159,8 @@
             1. 它有快取逐字稿。有對應證據時，可以引用
                哪一堂課、哪個時間點的段落。找不到時要直說。
             
-            2. 它有知識圖譜。916 個節點、3664 條邊，
-               包括概念、影片、主題與系列。部分邊是共現推論，
+            2. 它有知識圖譜，連結概念、影片、主題與系列。
+               部分邊是共現推論，
                所以找到路徑以後，還是要回逐字稿查證。
             
             3. 它有教學結構。不只是「用某種語氣說話」，
@@ -196,9 +197,9 @@ python3 -m pip install -r requirements.txt
 
 ---
 
-## GPT-6 Astra 設定
+## 模型設定
 
-在宿主工具的模型選項選擇 **GPT-6 Astra**，API 模型 ID 為 **`gpt-6-astra`**。Skill 本身是 Markdown 指引；本地 CLI 不會呼叫模型 API，也不會自動切換模型。
+研究與多來源查證以 **GPT-6.3 Astra**（`gpt-6.3-astra`）為例。請在宿主工具選擇帳號可用的模型。本地 CLI 只做同步、檢索與編譯，不會自動切換模型或呼叫 LLM API。
 
 ```text
 讀取 /你的路徑/hung-yi-lee-skill/SKILL.md。
@@ -206,7 +207,7 @@ python3 -m pip install -r requirements.txt
 先查課程證據；引用讀過的逐字稿段落，標明延伸推論。
 ```
 
-這次更新參考 [Eric Provencher 的文章](https://x.com/pvncher/status/2095991462416490862)與 [OpenAI 官方指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra)，把入口縮短、詳細資料改為按需載入，讓回答長度服從問題。完整設定與 API 注意事項見 [GPT-6 使用說明](references/gpt6.md)。
+依 [OpenAI 官方指南](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra)更新設定，影音查證、推理強度與舊設定遷移詳見[模型使用說明](references/gpt6.md)。
 
 更新後仍保留有脈絡、直覺先行與具體例子。短問答不必演完整堂課；教學需求以外的維護工作也不必套教學語氣。先前產物的歷史記錄見 [wiki/log.md](wiki/log.md)，本次未重新執行過去的訪談生成或進行模型效果比較。
 
@@ -214,46 +215,29 @@ python3 -m pip install -r requirements.txt
 
 ## 知識圖譜
 
-圖譜用於尋找候選概念與課程，再回到逐字稿查證。以下為 2026-04-09 快照；完整統計見 [GRAPH_REPORT.md](wiki/graph/GRAPH_REPORT.md)。
+圖譜用於尋找候選概念與課程，再回到逐字稿查證。2026-12-15 重建時修正了等長中文詞共用節點的問題，因此圖譜規模變動也包含拆分舊節點的影響。完整統計見 [GRAPH_REPORT.md](wiki/graph/GRAPH_REPORT.md)。
 
 ### Graph Stats
 
 | 指標 | 數值 |
 |------|------|
-| 節點 | 916 |
-| 邊 | 3,664 |
-| 社群 | 10 |
-| EXTRACTED 邊 | 1,621 |
-| INFERRED 邊 | 2,043 |
+| 節點 | 980 |
+| 邊 | 4,885 |
+| 社群 | 9 |
+| EXTRACTED 邊 | 2,021 |
+| INFERRED 邊 | 2,864 |
 | AMBIGUOUS 邊 | 0 |
 
-`EXTRACTED` 包含提及與歸屬關係；`INFERRED` 包含共現推論。兩個節點相連，不代表已有因果證據或老師直接講過這個結論。
+`EXTRACTED` 包含提及與歸屬關係，`INFERRED` 包含共現推論。兩個節點相連，不能證明講者提出過某個結論。
 
-### God Nodes — 整個課程的交叉路口
+### 如何從概念找到段落
 
-| 概念 | 類型 | 連接度 |
-|------|------|--------|
-| ML Fundamentals | topic | 385 |
-| 語言模型 | concept | 251 |
-| Standalone Talks | series | 148 |
-| Llama | concept | 101 |
-| 解剖 | concept | 100 |
-| Transformer | concept | 83 |
-
-### 10 個概念社群中的代表社群
-
-| 社群 | 節點數 | 核心概念 |
-|------|--------|----------|
-| ML Fundamentals | 396 | 機器學習基礎、regression、classification |
-| Diffusion And Generation | 116 | 擴散模型、flow matching、生成 |
-| Speech And Audio | 81 | 語音辨識、合成、codec |
-| Evaluation | 79 | benchmark、reward model |
-| Agents | 72 | AI Agent、context engineering |
-| Model Editing | 33 | model merging、task vector |
+查 `Self-Improving` 也會搜尋「自我成長」，能找到上、下兩集。查「語音辨識」和「語音合成」會從不同概念開始。圖譜提供可能的關聯，搜尋結果中的字幕時間才是回到課堂核對的起點。
 
 ```bash
 # 用圖譜導航回答問題
-python3 scripts/hungyi_kb.py graph query "attention mechanism"
+python3 scripts/hungyi_kb.py graph query "Self-Improving"
+python3 scripts/hungyi_kb.py search "自我成長" --limit 2
 python3 scripts/hungyi_kb.py graph query "語音模型"
 
 # 打開互動式視覺化
@@ -299,11 +283,12 @@ open wiki/graph/graph.html
 
 ### 課程語料
 
-- 478 支 YouTube 影片 metadata
-- 27 份完整逐字稿（持續擴充中）
+- 482 支公開影片，45 份中文逐字稿（44 份標為 `zh-TW`，1 份標為 `zh`）
+- [2026 春季四堂新課](wiki/ml-2026.md)附影片時間與投影片頁碼
+- [近期研究選讀](references/work.md#近期研究選讀)整理 AdaSearch、Model Interruption Bench、IRIS-Embed 和 Crossfeed，另列論文版本與實驗限制
 - 1 場英文演講〈Tips for Academic Talks〉的投影片文字與錄影轉錄（`raw/references/`）
 - 8 個主題頁面（ML, LLM, Speech, Diffusion, Agents...）
-- 203 個系列頁面
+- 205 個系列頁面
 
 ### 精選參考
 
@@ -315,7 +300,7 @@ open wiki/graph/graph.html
 | `references/sources.md` | 資料來源清單 |
 | `references/interview-calibration.md` | 本人訪談記錄與風格校準 |
 | `references/teaching-patterns.md` | 按需使用的教學流程、推導與報告分析 |
-| `references/gpt6.md` | GPT-6 Astra 使用方式與遷移邊界 |
+| `references/gpt6.md` | GPT-6.3 Astra 使用方式與遷移邊界 |
 | `references/presentation-principles.md` | 演講〈Tips for Academic Talks〉親述的講解原則與文字回答轉譯 |
 
 ---
@@ -380,7 +365,7 @@ python3 scripts/hungyi_kb.py lint
 
 | 元件 | 用途 | 限制 |
 |---|---|---|
-| 逐字稿搜尋 | 找到可引用的段落與時間點 | 目前只有 27 份快取，關鍵字可能漏掉同義說法 |
+| 逐字稿搜尋 | 找到可引用的段落與時間點 | 僅涵蓋快取字幕，未收錄的同義詞可能漏查 |
 | 知識圖譜 | 沿概念、課程與社群找候選來源 | 共現與圖譜路徑需要回到來源驗證 |
 | Markdown Wiki | 保存摘要、交叉連結與有用的問答 | 生成頁需隨來源更新，推論不能冒充逐字稿 |
 
