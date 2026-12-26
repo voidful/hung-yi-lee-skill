@@ -1,0 +1,49 @@
+{
+  "record_type": "workflow_guidance_source_access",
+  "checked_on": "2026-12-26",
+  "timezone": "UTC",
+  "scope": "試讀與研究指導的流程設計、教學示例查核。外部專案不作為李宏毅本人言論的依據。未複製外部提示詞或執行外部評估。",
+  "sources": [
+    {
+      "url": "https://github.com/voidful/sims",
+      "commit": "940cb58232c6590d15f90954dec6a554c0b2e89d",
+      "files": ["SKILL.md", "references/personas.md"],
+      "use": "以先備知識和目標區分讀者，透過任務與重測找出具體誤解。"
+    },
+    {
+      "url": "https://github.com/voidful/academic-skills",
+      "commit": "306399807028aa7c20828c666a4428002d77b1e7",
+      "files": ["result-analysis/SKILL.md", "shared/claim-card.md", "paper-writing/SKILL.md"],
+      "use": "核對原先預期、足以改變判斷的證據、失效條件和可區分解釋的實驗。"
+    },
+    {
+      "url": "https://github.com/mikutyan4/P-Accept",
+      "commit": "c0d4e6511ae637e57a9109f83aaf048847cb1aff",
+      "files": [
+        ".agents/skills/p-accept/SKILL.md",
+        "prompts/README.md",
+        "prompts/v41_stage_a_system.md",
+        "prompts/v41_stage_b_value_system.md",
+        "prompts/v41_stage_b_credibility_system.md",
+        "prompts/v41_stage_c_prosecutor_system.md",
+        "prompts/v41_stage_c_defender_system.md",
+        "prompts/v41_stage_c_judge_system.md"
+      ],
+      "use": "參考各階段的分工，區分事實、主張的價值、可信度與反證的影響範圍。"
+    },
+    {
+      "url": "https://aclanthology.org/D19-1611/",
+      "full_text": "https://aclanthology.org/D19-1611.pdf",
+      "title": "Polly Want a Cracker: Analyzing Performance of Parroting on Paraphrase Generation Datasets",
+      "authors": ["Hong-Ren Mao", "Hung-Yi Lee"],
+      "version": "EMNLP-IJCNLP 2019",
+      "use": "第 3–4 頁表 2、3 與抽樣說明。TWITTER 和 MSCOCO 的照抄與前作 BLEU 依序為 65.26 對 45.74、19.0 對 44.0。兩列前作不同，TWITTER 未取得前作確切測試題。未獨立重現。"
+    }
+  ],
+  "existing_local_evidence": [
+    {"path": "raw/references/2026-11-02-tips-for-academic-talks-transcript.md", "spans": ["13:19–14:25", "14:50–18:46"]},
+    {"path": "raw/references/2026-11-02-tips-for-academic-talks-slides.md", "slides": [19, 20, 27]},
+    {"path": "raw/youtube/transcripts/VqB8zMujdjM.md", "spans": ["00:17:16–00:18:02"]},
+    {"path": "raw/youtube/transcripts/dWQVY_h0YXU.md", "spans": ["00:19:38–00:21:57", "00:21:59–00:23:31"]}
+  ]
+}

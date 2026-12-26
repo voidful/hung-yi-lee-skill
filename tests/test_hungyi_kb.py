@@ -58,6 +58,28 @@ class CourseSearchTests(unittest.TestCase):
                 kb.parse_args(argv)
             self.assertEqual(cm.exception.code, 2)
 
+    def test_teaching_cases_reach_explanations(self):
+        for query, video, times in [
+            ("為什麼照抄原句也能在改寫測驗中拿高分？", "dWQVY_h0YXU", {"00:21:09"}),
+            ("Parrot", "dWQVY_h0YXU", {"00:21:09"}),
+            ("鸚鵡模型", "dWQVY_h0YXU", {"00:21:09"}),
+            ("小金改論文", "VqB8zMujdjM", {"00:17:26", "00:17:54"}),
+            ("論文回饋", "VqB8zMujdjM", {"00:17:26", "00:17:54"}),
+        ]:
+            with self.subTest(query=query):
+                result = kb.search(query, limit=1)
+                top = result["results"][0]
+                self.assertEqual(video, top["video_id"])
+                for stamp in times:
+                    self.assertTrue(any(p["start"] <= stamp <= p["end"] for p in top["passages"]), stamp)
+                nodes = graph.query_graph(self.graph, {}, query, tokens=result["tokens"])["results"]
+                self.assertEqual(nodes[0]["id"], f"video_{video}")
+
+    def test_case_hints_are_one_way(self):
+        for aliases, hints in kb.COURSE_CASE_HINTS.items():
+            with self.subTest(title=hints[0]):
+                self.assertTrue(set(aliases).isdisjoint(kb.tokenize_query(hints[0])))
+
     def test_distinct_chinese_concepts(self):
         for label in ("語音合成", "語音辨識", "自我成長", "自我修正"):
             self.assertEqual(self.graph.nodes[f"concept_{label}"]["label"], label)

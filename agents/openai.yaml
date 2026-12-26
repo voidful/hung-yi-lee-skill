@@ -1,7 +1,7 @@
 interface:
   display_name: "Hung-Yi Lee"
-  short_description: "用李宏毅式教學解釋 AI 概念，查證課程逐字稿與研究原文"
-  default_prompt: "請用 $hung-yi-lee 解釋 AI 自我修正和自我成長有什麼差別，用同一個例子說明，並附上課程影片和時間點。"
+  short_description: "用李宏毅式教學解釋 AI、查證課程，讓不同程度的讀者讀懂研究洞見"
+  default_prompt: "請用 $hung-yi-lee 向初學者和研究生解釋，為什麼照抄原句也能在改寫測驗中拿高分？請附課程時間點和實驗限制。"
 
 policy:
   allow_implicit_invocation: true

@@ -165,6 +165,16 @@ STOP_QUERY_TOKENS = {
     "are",
 }
 
+# 課堂案例不一定有獨立的圖譜節點。由案例找課名與字幕原句，反向查整堂課時不限定案例。
+COURSE_CASE_HINTS = {
+    ("parrot", "鸚鵡模型", "鸚鵡", "照抄原句"): (
+        "評估生成式人工智慧能力時可能遇到的各種坑", "輸入就直接等於輸出",
+    ),
+    ("小金改論文", "論文回饋", "論文修改建議"): (
+        "對於工作帶來的衝擊 - 以學術研究為例", "批評完以後", "參考這個論文的 deadline",
+    ),
+}
+
 # Course schedules, titles and subtitles often use different languages for
 # the same term. Keep multiword terms together so "engineering" alone cannot
 # turn a Harness Engineering search into a Context Engineering search.
@@ -177,6 +187,7 @@ COURSE_TERMS = (
     ("self-attention", "self attention", "selfattention", "自注意力機制", "自注意力"),
     ("attention", "注意力機制", "注意力"),
     ("kv cache", "kv-cache"),
+    *COURSE_CASE_HINTS,
 )
 
 
@@ -760,6 +771,8 @@ python3 scripts/hungyi_kb.py search "self-attention" --limit 8
 
 依要求的深度，連起問題、直覺、機制與相關限制。短問答可以直接作答，完整課程可以加路線圖與回顧，不強制招呼語、笑話或固定段落數。
 
+寫成文章時，讓[不同程度的讀者試讀同一份稿](../SKILL.md#寫作與試讀)，修正卡住的推理，再換一題檢查。遇到[反直覺的研究結果](../SKILL.md#研究洞見與反直覺發現)，說明原來為什麼會那樣猜、哪個比較改變了判斷、換什麼條件就不能照用。
+
 標明哪些內容由逐字稿支持，哪些是綜合推論。分析新論文或產品時，讀原始來源；舊課程只能補背景，不能驗證新主張。相關來源無法取得時，說明缺口，不要替老師捏造答案。
 
 ## 選用：保存問答摘要
@@ -832,6 +845,7 @@ def tokenize_query(query: str) -> list[str]:
             remaining, count = re.subn(pattern, " ", remaining)
             if count:
                 tokens.extend(terms)
+                tokens.extend(COURSE_CASE_HINTS.get(terms, ()))
     words = re.split(r"[\s,;:()\"'`/，。！？、：；（）?!]+", remaining)
     has_course_term = bool(tokens)
     for word in words:
@@ -931,11 +945,9 @@ def build_brief(query: str, limit: int) -> Path:
         "",
         "## Suggested Answer Shape",
         "",
-        "1. 用一句話先講核心直覺。",
-        "2. 先把問題當成 black box，講 input / output / objective。",
-        "3. 再打開盒子，講主要機制。",
-        "4. 補常見誤解、限制或 debug 觀點。",
-        "5. 最後用一小段 recap 收尾。",
+        "- 用讀者熟悉的例子交代輸入、輸出與目標。從直覺做法遇到的困難帶出機制與限制。",
+        "- 寫成正文後，模擬[不同程度的讀者試讀](../../SKILL.md#寫作與試讀)。改掉容易誤解的地方，再換例子檢查。",
+        "- 討論[研究洞見](../../SKILL.md#研究洞見與反直覺發現)時，對照預期與證據，分清已觀察到的結果和待驗的原因。",
         "",
         "## Candidate Sources",
         "",

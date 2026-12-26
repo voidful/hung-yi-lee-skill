@@ -98,6 +98,16 @@ What calibration taught the skill:
 
 These AI-written examples illustrate the teaching approach. Follow the links to check the original lectures.
 
+### Q: How can copying get a high score on a paraphrasing test?
+
+Ask two students to rephrase “Meet me at the library at three this afternoon.” One copies it. The other changes “three” to “four.” Requiring one word to change rules out the first answer. The second passes, and now you wait an extra hour.
+
+Suppose the reference answer is “Join me at the library at three this afternoon.” A grader that rewards matching sequences of words could give the copy a high score. Almost the entire sentence matches. The Parrot system in [Lee's lecture on evaluation](https://www.youtube.com/watch?v=dWQVY_h0YXU&t=1178s) did well on one dataset simply by copying the input.
+
+**Before you test the model, test the grading rule with answers you know should fail.** A paraphrase should change the wording and keep the meaning. What if the assignment is to fix typos? Copying a sentence that has no errors now deserves full credit.
+
+The skill simulates readers with different backgrounds trying a fresh example like this, then revises the passage that led them astray. In research discussions, it asks which comparison changes a prediction and when the conclusion breaks down. [Follow the draft through revision and a proposed experiment](references/examples/parrot.md).
+
 ### Q: I edited SKILL.md. Did the model learn?
 
 Suppose you ask an AI to make a teaching video. The text is too small, so you ask for bigger letters. It fixes the video. Will it remember tomorrow?
@@ -200,6 +210,8 @@ Point a file-capable AI assistant to [SKILL.md](SKILL.md). When using it from an
 > Explain transformer in Hung-Yi Lee style
 > How would the teacher analyze this AI safety report?
 > What is self-supervised learning? Explain like in class
+> Rewrite this abstract for both first-year students and researchers. Keep the key numbers.
+> Which finding challenges a reasonable expectation? What test could change our explanation?
 ```
 
 ---
@@ -326,7 +338,7 @@ An optional planning framework drawn from the cached corpus. Use the phases that
 | `references/work.md` | Technical scope & research domains |
 | `references/sources.md` | Source provenance list |
 | `references/interview-calibration.md` | Recorded interview findings and portrayal calibration |
-| `references/teaching-patterns.md` | Optional lesson, derivation, and report-analysis patterns |
+| [Teaching patterns](references/teaching-patterns.md) | Lessons, derivations, [reader simulations](references/teaching-patterns.md#試讀與修稿) and [research mentoring](references/teaching-patterns.md#研究指導) |
 | `references/gpt6.md` | GPT-6.3 Astra setup and migration boundaries |
 | `references/presentation-principles.md` | First-person presentation principles from *Tips for Academic Talks*, mapped to written answers |
 

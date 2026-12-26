@@ -25,6 +25,14 @@
 
 - [titanwings/colleague-skill](https://github.com/titanwings/colleague-skill)：參考其工作能力與教學語氣分開組織的想法。
 
+2026-12-26（UTC）核對以下三個專案的做法，用在[試讀與修稿](teaching-patterns.md#試讀與修稿)和[研究指導](teaching-patterns.md#研究指導)。它們提供流程設計的參考。老師本人的想法另以[演講](presentation-principles.md)、[訪談記錄](interview-calibration.md)和課堂段落為據。
+
+- [Sims](https://github.com/voidful/sims/blob/940cb58232c6590d15f90954dec6a554c0b2e89d/SKILL.md) 用任務檢查使用者是否真的做得到。寫作時讓不同先備知識的讀者試著解題，從誤讀處修稿，再出一道沒看過的題。
+- [academic-skills](https://github.com/voidful/academic-skills/blob/306399807028aa7c20828c666a4428002d77b1e7/result-analysis/SKILL.md) 追查成功和失效條件。教學時把它變成讀者可以先猜、再對照實驗的問題。
+- [P-Accept](https://github.com/mikutyan4/P-Accept/blob/c0d4e6511ae637e57a9109f83aaf048847cb1aff/prompts/README.md) 分開檢視研究價值與證據可信度。指導時先想學生的解釋若成立會帶來什麼改變，再逐句檢查反例能推翻哪一部分。
+
+本 skill 可獨立使用，不需安裝上述專案，也不估計錄取機率。[來源存取記錄](../raw/references/2026-12-26-writing-research.json)另列[鸚鵡模型示例](examples/parrot.md)的課堂時間與論文表格。
+
 ## YouTube 頻道
 
 - [李宏毅 YouTube 頻道](https://www.youtube.com/channel/UC2ggjtuuWvxrHHHiaDH1dlQ)
