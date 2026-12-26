@@ -106,7 +106,11 @@ Suppose the reference answer is “Join me at the library at three this afternoo
 
 **Before you test the model, test the grading rule with answers you know should fail.** A paraphrase should change the wording and keep the meaning. What if the assignment is to fix typos? Copying a sentence that has no errors now deserves full credit.
 
-The skill simulates readers with different backgrounds trying a fresh example like this, then revises the passage that led them astray. In research discussions, it asks which comparison changes a prediction and when the conclusion breaks down. [Follow the draft through revision and a proposed experiment](references/examples/parrot.md).
+The skill first simulates what readers with different backgrounds would tell a classmate, then gives them a fresh example. If all they remember is that a score can be misleading, the article needs to show them which answers to test first. [Follow the draft through revision and a proposed experiment](references/examples/parrot.md).
+
+### Q: If reflection improves accuracy, why might I skip it?
+
+Your model spends extra compute checking its answers and gets more questions right. What if you spent the same budget on more answers and took a majority vote? In [Lee's lecture on self-correction](https://www.youtube.com/watch?v=m3i2mk5hs8U&t=3542s), the horizontal axis changes from the number of answers to the compute budget. With limited compute, voting usually came out ahead in that experiment. Now you know which comparison to ask for when someone proposes a new reflection method. [Follow the shift from reading the graph to changing the experiment](references/teaching-patterns.md#從看懂結果到改變做法).
 
 ### Q: I edited SKILL.md. Did the model learn?
 
