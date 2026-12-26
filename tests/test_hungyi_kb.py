@@ -44,6 +44,22 @@ class CourseSearchTests(unittest.TestCase):
                 self.assertEqual(passage["url"], f"{hit['url']}&t={h * 3600 + m * 60 + s}s")
                 self.assertIn(passage["lines"][0], (kb.ROOT / hit["transcript_path"]).read_text())
 
+    def test_introductory_passage_contains_the_explanation(self):
+        for query, expected in [
+            ("自注意力", "考慮全部的輸入"),
+            ("attention", "理解上下文"),
+            ("注意力機制", "理解上下文"),
+        ]:
+            with self.subTest(query=query):
+                top = kb.search(query, limit=1)["results"][0]
+                passage = top["passages"][0]
+                self.assertIn(expected, "".join(passage["lines"]))
+                source = (kb.ROOT / top["transcript_path"]).read_text()
+                self.assertIn("\n".join(passage["lines"]), source)
+                self.assertTrue(passage["lines"][-1].startswith(f"- [{passage['end']}]"))
+        flash = kb.search("flash attention", limit=1)["results"][0]
+        self.assertIn("flash attention", flash["title"].lower())
+
     def test_english_term_in_mixed_captions(self):
         tokens = kb.tokenize_query("attention")
         self.assertTrue(kb.matches_transcript("這個Attention的作用", tokens))

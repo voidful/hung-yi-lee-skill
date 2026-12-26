@@ -333,7 +333,11 @@ def transcript_passages(path: Path, tokens: list[str], context_radius: int = 1, 
             spans.append([start, end])
 
     passages = []
-    for start, end in spans[:passage_limit]:
+    for index, (start, end) in enumerate(spans[:passage_limit]):
+        # The name and the explanation often occupy separate captions. Keep
+        # two more lines of follow-up without absorbing the next match.
+        next_start = spans[index + 1][0] if index + 1 < len(spans) else len(rows)
+        end = min(end + 2, next_start - 1)
         excerpt_lines = rows[start : end + 1]
         passages.append(
             {
@@ -873,6 +877,12 @@ def transcript_snippets(path: Path, tokens: list[str], snippet_limit: int) -> li
 def search(query: str, limit: int) -> dict:
     videos = metadata_entries()
     tokens = tokenize_query(query)
+    # Prefer a direct introduction for a single known course concept. A title
+    # mentioning a specialization may also contain the generic term.
+    introduction = None
+    if any(set(tokens) == set(terms) for terms in COURSE_TERMS):
+        variants = "|".join(re.escape(token) for token in tokens)
+        introduction = re.compile(rf"(?:叫做|叫作|稱為)\s*(?:{variants})(?![a-z])", re.I)
     results = []
     for video in videos:
         title_lower = video["title"].lower()
@@ -888,7 +898,8 @@ def search(query: str, limit: int) -> dict:
             passage["url"] = f"https://www.youtube.com/watch?v={video['video_id']}&t={offset}s"
         snippet_score = len(snippets) * 2
         passage_score = len(passages) * 3
-        score = title_score + snippet_score + passage_score
+        introduced = introduction and any(introduction.search(line) for line in snippets)
+        score = title_score + snippet_score + passage_score + (4 if introduced else 0)
         if score == 0:
             continue
         results.append(
