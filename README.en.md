@@ -31,6 +31,14 @@ The other 437 videos are searchable by metadata. [Check coverage](wiki/coverage.
 
 </div>
 
+**Find a passage offline** from the repository root with Python 3.11 or later. The search uses the included course index and transcripts.
+
+```bash
+python3 scripts/hungyi_kb.py search "self-attention" --limit 2
+```
+
+Follow the link below `passage` to play from the start of the excerpt. Verify the video before citing it, especially for title-only matches.
+
 ---
 
 ## How This Skill Grew Up

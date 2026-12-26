@@ -35,6 +35,29 @@ class CourseSearchTests(unittest.TestCase):
                 nodes = graph.query_graph(self.graph, {}, query, tokens=result["tokens"])["results"]
                 self.assertTrue({f"video_{vid}" for vid in expected} <= {n["id"] for n in nodes})
 
+    def test_short_chinese_question_reaches_timestamped_passage(self):
+        for query in ("什麼是自注意力？", "SelfAttention", "自注意力機制"):
+            with self.subTest(query=query):
+                hit = kb.search(query, limit=1)["results"][0]
+                passage = hit["passages"][0]
+                h, m, s = map(int, passage["start"].split(":"))
+                self.assertEqual(passage["url"], f"{hit['url']}&t={h * 3600 + m * 60 + s}s")
+                self.assertIn(passage["lines"][0], (kb.ROOT / hit["transcript_path"]).read_text())
+
+    def test_english_term_in_mixed_captions(self):
+        tokens = kb.tokenize_query("attention")
+        self.assertTrue(kb.matches_transcript("這個Attention的作用", tokens))
+        self.assertTrue(kb.matches_transcript("Self-Attention", tokens))
+        self.assertFalse(kb.matches_transcript("SashAttention", tokens))
+        self.assertTrue(kb.matches_transcript("FlashAttention", kb.tokenize_query("flash attention")))
+
+    def test_invalid_cli_requests_cannot_start_an_unbounded_sync(self):
+        for argv in (["sync-transcripts", "--limit", "0"], ["search", "AI", "--limit", "-1"],
+                     ["build-brief", "　 "], ["graph", "query", "？"]):
+            with self.subTest(argv=argv), patch("sys.stderr"), self.assertRaises(SystemExit) as cm:
+                kb.parse_args(argv)
+            self.assertEqual(cm.exception.code, 2)
+
     def test_distinct_chinese_concepts(self):
         for label in ("語音合成", "語音辨識", "自我成長", "自我修正"):
             self.assertEqual(self.graph.nodes[f"concept_{label}"]["label"], label)

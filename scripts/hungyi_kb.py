@@ -174,8 +174,8 @@ COURSE_TERMS = (
     ("self-correction", "self correction", "自我修正"),
     ("self-improving", "self improving", "自我成長"),
     ("flash attention", "flashattention"),
-    ("self-attention", "self attention", "自注意力機制"),
-    ("attention", "注意力機制"),
+    ("self-attention", "self attention", "selfattention", "自注意力機制", "自注意力"),
+    ("attention", "注意力機制", "注意力"),
     ("kv cache", "kv-cache"),
 )
 
@@ -288,6 +288,17 @@ def parse_transcript_lines(path: Path) -> list[dict]:
     return rows
 
 
+def matches_transcript(text: str, tokens: list[str]) -> bool:
+    # English in the Chinese captions often touches Han characters. A Unicode
+    # word boundary would lose "這個Attention", but "SashAttention" is noise.
+    lowered = text.lower()
+    return any(
+        re.search(r"(?<![a-z])attention(?![a-z])", lowered) if token == "attention"
+        else token in lowered
+        for token in tokens
+    )
+
+
 def transcript_passages(path: Path, tokens: list[str], context_radius: int = 1, passage_limit: int = 2) -> list[dict]:
     rows = parse_transcript_lines(path)
     if not rows:
@@ -295,8 +306,7 @@ def transcript_passages(path: Path, tokens: list[str], context_radius: int = 1, 
 
     matched_indices = []
     for idx, row in enumerate(rows):
-        lowered = row["text"].lower()
-        if any(token in lowered for token in tokens):
+        if matches_transcript(row["text"], tokens):
             matched_indices.append(idx)
 
     if not matched_indices:
@@ -838,8 +848,7 @@ def transcript_snippets(path: Path, tokens: list[str], snippet_limit: int) -> li
     for line in path.read_text().splitlines():
         if not line.startswith("- ["):
             continue
-        lowered = line.lower()
-        if all(token not in lowered for token in tokens):
+        if not matches_transcript(line, tokens):
             continue
         matches.append(line)
         if len(matches) >= snippet_limit:
@@ -853,10 +862,16 @@ def search(query: str, limit: int) -> dict:
     results = []
     for video in videos:
         title_lower = video["title"].lower()
-        title_score = sum(3 for token in tokens if token in title_lower)
+        # Do not count a short alias twice inside the same longer match.
+        hits = [token for token in tokens if token in title_lower]
+        title_score = sum(3 for token in hits if not any(token != other and token in other for other in hits))
         transcript_file = transcript_path(video["video_id"])
         snippets = transcript_snippets(transcript_file, tokens, 3) if transcript_file.exists() else []
         passages = transcript_passages(transcript_file, tokens, context_radius=1, passage_limit=2) if transcript_file.exists() else []
+        for passage in passages:
+            hour, minute, second = map(int, passage["start"].split(":"))
+            offset = hour * 3600 + minute * 60 + second
+            passage["url"] = f"https://www.youtube.com/watch?v={video['video_id']}&t={offset}s"
         snippet_score = len(snippets) * 2
         passage_score = len(passages) * 3
         score = title_score + snippet_score + passage_score
@@ -883,6 +898,9 @@ def print_search_results(payload: dict) -> None:
     print(f"Query: {payload['query']}")
     print(f"Tokens: {', '.join(payload['tokens'])}")
     print("")
+    if not payload["results"]:
+        print("找不到相符的課程標題或快取字幕。請縮短關鍵字，或試試中英文別名。")
+        return
     for idx, item in enumerate(payload["results"], start=1):
         print(f"{idx}. score={item['score']} | {item['title']}")
         print(f"   video: {item['url']}")
@@ -894,6 +912,7 @@ def print_search_results(payload: dict) -> None:
             print(f"   snippet: {snippet}")
         for passage in item["passages"]:
             print(f"   passage: {passage['start']} -> {passage['end']}")
+            print(f"   {passage['url']}")
             for line in passage["lines"]:
                 print(f"     {line}")
         print("")
@@ -939,7 +958,7 @@ def build_brief(query: str, limit: int) -> Path:
             lines.append("Transcript passages:")
             lines.append("")
             for passage in item["passages"]:
-                lines.append(f"Passage `{passage['start']}` -> `{passage['end']}`:")
+                lines.append(f"[Passage `{passage['start']}` → `{passage['end']}`]({passage['url']})")
                 lines.append("")
                 lines.extend(passage["lines"])
                 lines.append("")
@@ -1173,7 +1192,12 @@ def parse_args(argv: Iterable[str]) -> argparse.Namespace:
     graph_query.add_argument("query")
     graph_sub.add_parser("report", help="Regenerate GRAPH_REPORT.md from existing graph.")
 
-    return parser.parse_args(list(argv))
+    args = parser.parse_args(list(argv))
+    if hasattr(args, "limit") and args.limit is not None and args.limit < 1:
+        parser.error("--limit must be a positive integer")
+    if hasattr(args, "query") and not tokenize_query(args.query):
+        parser.error("請輸入查詢關鍵字，例如 self-attention")
+    return args
 
 
 def main(argv: Iterable[str]) -> int:
