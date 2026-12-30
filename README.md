@@ -1,4 +1,4 @@
-[English](./README.en.md) | **繁體中文**
+[English](./README.en.md) | **繁體中文** · [使用說明](SKILL.md) · [工具程式](scripts) · [測試](tests)
 
 # 李宏毅.skill
 
